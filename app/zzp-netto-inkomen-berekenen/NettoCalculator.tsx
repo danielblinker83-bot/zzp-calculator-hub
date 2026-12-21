@@ -1,4 +1,6 @@
 "use client";
+import JaarKeuze from "@/components/JaarKeuze";
+import type { Jaar } from "@/lib/calc/jaar";
 import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
@@ -9,6 +11,7 @@ import { parseNumber, formatEUR, formatPct } from "@/lib/format";
 import { berekenNetto, NettoResultaat } from "@/lib/calc/netto";
 
 export default function NettoCalculator() {
+  const [jaar, kies] = useState<Jaar>(2027);
   const tel = useRekenteller("netto");
   const [omzet, setOmzet] = useState("");
   const [kosten, setKosten] = useState("");
@@ -38,6 +41,7 @@ export default function NettoCalculator() {
       berekenNetto({
         omzetPerMaandExcl: omzetN!,
         kostenPerMaand: kostenN!,
+        belastingjaar: jaar,
         urencriterium,
         startersaftrek: starter,
         verzekeringPensioenPerMaand: verzekeringN!,
@@ -54,11 +58,12 @@ export default function NettoCalculator() {
   }
 
   const copyText = resultaat
-    ? `Winst voor belasting: ${formatEUR(resultaat.winstVoorBelasting)} per maand\nInkomstenbelasting + Zvw (2026): ${formatEUR(resultaat.heffingPerMaand)} per maand\nNetto indicatie: ${formatEUR(resultaat.nettoIndicatie)} per maand\nApart zetten: ${formatEUR(resultaat.totaalApartZetten)} per maand`
+    ? `Winst voor belasting: ${formatEUR(resultaat.winstVoorBelasting)} per maand\nInkomstenbelasting + Zvw (${jaar}): ${formatEUR(resultaat.heffingPerMaand)} per maand\nNetto indicatie: ${formatEUR(resultaat.nettoIndicatie)} per maand\nApart zetten: ${formatEUR(resultaat.totaalApartZetten)} per maand`
     : "";
 
   return (
-    <div>
+    <div onChange={() => { setResultaat(null); setErrors({}); }}>
+      <JaarKeuze jaar={jaar} kies={j => { kies(j); setResultaat(null); setErrors({}); }} />
       <div className="grid gap-4 sm:grid-cols-2">
         <InputField id="omzet" label="Omzet per maand (excl. btw)" value={omzet} onChange={setOmzet} placeholder="Bijv. 6000" suffix="€" error={errors.omzet} />
         <InputField id="kosten" label="Zakelijke kosten per maand" value={kosten} onChange={setKosten} placeholder="Bijv. 800" suffix="€" error={errors.kosten} />
@@ -77,7 +82,7 @@ export default function NettoCalculator() {
           <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
             <input
               type="checkbox"
-              checked={starter}
+              checked={starter && urencriterium}
               onChange={(e) => setStarter(e.target.checked)}
               disabled={!urencriterium}
               className="h-4 w-4 rounded border-slate-300 text-petrol-700 focus:ring-petrol-600 disabled:opacity-40"
@@ -98,7 +103,7 @@ export default function NettoCalculator() {
           <div className="grid gap-3 sm:grid-cols-2">
             <ResultCard label="Winst voor belasting" value={formatEUR(resultaat.winstVoorBelasting)} sub="Omzet min zakelijke kosten, per maand" />
             <ResultCard
-              label="Inkomstenbelasting + Zvw (2026)"
+              label={`Inkomstenbelasting + Zvw (${jaar})`}
               value={formatEUR(resultaat.heffingPerMaand)}
               sub={`Effectieve druk ${formatPct(resultaat.effectieveDruk * 100)} van je winst`}
             />
@@ -113,13 +118,13 @@ export default function NettoCalculator() {
                 <li>Winst per jaar: {formatEUR(resultaat.jaar.winstPerJaar)}</li>
                 {resultaat.jaar.zelfstandigenaftrek > 0 && <li>Zelfstandigenaftrek: -{formatEUR(resultaat.jaar.zelfstandigenaftrek)}</li>}
                 {resultaat.jaar.startersaftrek > 0 && <li>Startersaftrek: -{formatEUR(resultaat.jaar.startersaftrek)}</li>}
-                <li>Mkb-winstvrijstelling (12,7%): -{formatEUR(resultaat.jaar.mkbVrijstelling)}</li>
+                <li>Mkb-winstvrijstelling (12,7%) {formatEUR(-resultaat.jaar.mkbVrijstelling)}</li>
                 <li>Belastbare winst: {formatEUR(resultaat.jaar.belastbareWinst)}</li>
-                <li>Inkomstenbelasting vóór kortingen: {formatEUR(resultaat.jaar.ibVoorKortingen)}</li>
+                <li>Inkomstenbelasting vóór kortingen (incl. eventuele tariefsaanpassing): {formatEUR(resultaat.jaar.ibVoorKortingen)}</li>
                 <li>Algemene heffingskorting: -{formatEUR(resultaat.jaar.algemeneHeffingskorting)}</li>
                 <li>Arbeidskorting: -{formatEUR(resultaat.jaar.arbeidskorting)}</li>
                 <li>Inkomstenbelasting: {formatEUR(resultaat.jaar.inkomstenbelasting)}</li>
-                <li>Bijdrage Zvw (4,85%): {formatEUR(resultaat.jaar.zvwBijdrage)}</li>
+                <li>Bijdrage Zvw ({jaar === 2027 ? "5,02" : "4,85"}%): {formatEUR(resultaat.jaar.zvwBijdrage)}</li>
                 <li className="font-semibold text-ink">Totaal: {formatEUR(resultaat.jaar.totaleHeffing)} per jaar</li>
               </ul>
             </details>
@@ -131,7 +136,7 @@ export default function NettoCalculator() {
             </p>
           )}
           <p className="mt-3 text-sm text-slate-600">
-            Berekend met de tarieven en heffingskortingen van 2026, uitgaande van winst als enig inkomen.
+            Berekend met de tarieven en heffingskortingen van {jaar}, uitgaande van winst als enig inkomen.
             Je werkelijke aanslag kan afwijken door je persoonlijke situatie.
           </p>
         </div>

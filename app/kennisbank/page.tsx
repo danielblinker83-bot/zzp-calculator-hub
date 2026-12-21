@@ -7,7 +7,7 @@ import { ARTIKELEN, ONDERWERPEN, type Artikel } from "@/lib/kennisbank";
 export const metadata: Metadata = {
   title: "Kennisbank voor zzp'ers | Belasting, tarieven en administratie",
   description:
-    "Heldere uitleg over belasting, uurtarief, facturen en administratie voor zzp'ers, met de cijfers van 2026. Praktische artikelen die naar de rekentools verwijzen.",
+    "Heldere uitleg over belasting, uurtarief, facturen en administratie voor zzp'ers. Praktische artikelen die naar de rekentools verwijzen.",
   alternates: { canonical: "/kennisbank" },
   openGraph: {
     title: "Kennisbank voor zzp'ers",
@@ -66,8 +66,7 @@ export default function Page() {
       <div className="mt-4 max-w-2xl">
         <h1 className="text-3xl font-extrabold sm:text-4xl">Kennisbank voor zzp'ers</h1>
         <p className="mt-3 text-slate-600">
-          Heldere, nuchtere uitleg over belasting, tarieven, facturen en administratie, met de
-          cijfers van 2026. Elk artikel verwijst naar de rekentool waarmee je het meteen zelf
+          Heldere, nuchtere uitleg over belasting, tarieven, facturen en administratie. Elk artikel verwijst naar de rekentool waarmee je het meteen zelf
           uitrekent.
         </p>
       </div>

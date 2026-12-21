@@ -1,3 +1,6 @@
+import { berekenHeffing, kortingen2027, loonVoorJaar, schijven2027 } from "../lib/calc/jaar";
+import { ritprijs, omzeteffect } from "../lib/calc/opdracht";
+import { dagSleutel } from "../lib/dagtelling";
 import { indexeer, leesGetal, minimumPrijs } from "../lib/calc/prijzen";
 import { maakTeller } from "../lib/rekenteller";
 import { berekenBtw } from "../lib/calc/btw";
@@ -38,12 +41,11 @@ const b3 = berekenBtw(100, 0, "excl-naar-incl");
 check("btw 0%", approx(b3.inclusief, 100) && approx(b3.btwBedrag, 0));
 
 // heffing 2026: handmatig nagerekend met de tabellen van de Belastingdienst
-// (zie commentaar in lib/calc/belasting2026.ts)
 const approxEuro = (a: number, b: number) => Math.abs(a - b) < 0.5;
 const h1 = berekenHeffing2026(60000, { urencriterium: true });
-check("heffing2026 winst 60k", approxEuro(h1.belastbareWinst, 51332.4) && approxEuro(h1.ibVoorKortingen, 18576.67) && approxEuro(h1.algemeneHeffingskorting, 1733.26) && approxEuro(h1.arbeidskorting, 5311.3) && approxEuro(h1.zvwBijdrage, 2489.62) && approxEuro(h1.totaleHeffing, 14021.73), h1);
+check("heffing2026 winst 60k", approxEuro(h1.belastbareWinst, 51332.4) && approxEuro(h1.ibVoorKortingen, 18576.67) && approxEuro(h1.algemeneHeffingskorting, 1733.26) && approxEuro(h1.arbeidskorting, 4747.04) && approxEuro(h1.zvwBijdrage, 2489.62) && approxEuro(h1.totaleHeffing, 14585.99), h1);
 const h2 = berekenHeffing2026(30000, { urencriterium: true });
-check("heffing2026 winst 30k", approxEuro(h2.belastbareWinst, 25142.4) && approxEuro(h2.algemeneHeffingskorting, 3115) && approxEuro(h2.arbeidskorting, 5082.18) && approxEuro(h2.totaleHeffing, 2010.63), h2);
+check("heffing2026 winst 30k", approxEuro(h2.belastbareWinst, 25142.4) && approxEuro(h2.algemeneHeffingskorting, 3115) && approxEuro(h2.arbeidskorting, 5381.02) && approxEuro(h2.totaleHeffing, 1711.79), h2);
 const h3 = berekenHeffing2026(0, { urencriterium: true });
 check("heffing2026 winst 0", h3.totaleHeffing === 0 && h3.nettoPerJaar === 0);
 // zonder urencriterium geen zelfstandigenaftrek -> hogere heffing
@@ -78,17 +80,14 @@ const lz2 = berekenLoondienstZzp({ brutoJaarsalaris: 50000, declarabeleUrenPerJa
 check("loondienst->zzp reserveringen", lz2.uurtariefEerlijk > lz2.uurtariefKaal && lz2.omzetNodigKaal > lz.winstNodigKaal, lz2);
 
 // netto: omzet 6000, kosten 800 -> winst 5200 p/m (62.400 p/j), urencriterium.
-// Handmatig (zie lib/calc/netto.ts): heffing 15.180,75 p/j = 1.265,06 p/m; netto 3.934,94.
 const n1 = berekenNetto({ omzetPerMaandExcl: 6000, kostenPerMaand: 800, urencriterium: true });
-check("netto basis", approx(n1.winstVoorBelasting, 5200) && Math.abs(n1.heffingPerMaand - 1265.06) < 0.5 && Math.abs(n1.nettoIndicatie - 3934.94) < 0.5, n1);
+check("netto basis", approx(n1.winstVoorBelasting, 5200) && Math.abs(n1.heffingPerMaand - 1313.74) < 0.5 && Math.abs(n1.nettoIndicatie - 3886.26) < 0.5, n1);
 // negatieve winst: geen heffing
 const n2 = berekenNetto({ omzetPerMaandExcl: 1000, kostenPerMaand: 1500, urencriterium: true });
 check("netto verlies", n2.heffingPerMaand === 0 && approx(n2.winstVoorBelasting, -500) && approx(n2.nettoIndicatie, -500));
 
-// belasting: winst 4500 p/m (54.000 p/j), urencriterium. Handmatig: heffing 11.124,17 p/j
-// = 927,01 p/m; kwartaal 2.781,04; met btw 2.100 -> totaal dit kwartaal 4.881,04.
 const be1 = berekenBelastingReserve({ winstPerMaand: 4500, urencriterium: true, btwDitKwartaal: 2100 });
-check("belastingreserve", Math.abs(be1.perMaand - 927.01) < 0.5 && Math.abs(be1.perKwartaal - 2781.04) < 1 && Math.abs(be1.perJaar - 11124.17) < 1 && Math.abs(be1.totaalDitKwartaal - 4881.04) < 1, be1);
+check("belastingreserve", Math.abs(be1.perMaand - 969.90) < 0.5 && Math.abs(be1.perKwartaal - 2909.71) < 1 && Math.abs(be1.perJaar - 11638.82) < 1 && Math.abs(be1.totaalDitKwartaal - 5009.71) < 1, be1);
 // 10% marge -> per jaar 10% hoger
 const be2 = berekenBelastingReserve({ winstPerMaand: 4500, urencriterium: true, margePct: 10 });
 check("belastingreserve marge", Math.abs(be2.perJaar - be1.perJaar * 1.1) < 0.01);
@@ -172,6 +171,48 @@ const paden: string[] = [];
 const meet = maakTeller("marge", p => paden.push(p));
 meet("open"); meet("open"); meet("uitkomst"); meet("uitkomst");
 check("één telling per stap zonder gebruikersinvoer", paden.join(",") === "/api/rekenteller/marge/open,/api/rekenteller/marge/uitkomst");
+
+const jaar27 = { urencriterium: true, belastingjaar: 2027 as const };
+const starter = { urencriterium: true, startersaftrek: true };
+const basis27 = berekenHeffing(60000, jaar27, 2027);
+check("2026 grondslag arbeidskorting is winst vóór aftrek", approx(h1.arbeidskorting, 5685 - 14408 * .0651) && h1.arbeidskorting === h4.arbeidskorting);
+check("2026 starter met verlies", berekenHeffing(1000, starter).belastbareWinst < 0 && berekenHeffing(1000, starter).totaleHeffing === 0);
+check("2026 beperking hoog tarief", round2(berekenHeffing(100000, jaar27).totaleHeffing) === 35976.85);
+check("2027 schijf 1", approx(schijven2027(39337), 39337 * .3584));
+check("2027 schijf 2", approx(schijven2027(80819), 39337 * .3584 + 41482 * .3802));
+check("2027 schijf 3", approx(schijven2027(80820) - schijven2027(80819), .495));
+check("2027 algemene korting", kortingen2027(30910, 0).algemeneHeffingskorting === 3164 && kortingen2027(80820, 0).algemeneHeffingskorting === 0);
+check("2027 arbeidskorting opbouw", [[10000,827.30],[13438,1331.97],[27865,5418.69],[48784,5725.90],[136741,0]].every(([n,k]) => approx(kortingen2027(0,n).arbeidskorting,k)));
+check("2027 geen dubbel voordeel", berekenHeffing(1000, { urencriterium: false, startersaftrek: true }, 2027).startersaftrek === 0);
+check("2027 lage winst zonder starter", berekenHeffing(300, jaar27, 2027).zelfstandigenaftrek === 300);
+check("2027 gewone starter", berekenHeffing(60000, starter, 2027).startersaftrek === 10);
+check("2027 geen negatieve bijdrage", berekenHeffing(500, starter, 2027).zvwBijdrage === 0);
+check("2027 voorbeeld 60k", round2(basis27.inkomstenbelasting) === 11910.25 && round2(basis27.zvwBijdrage) === 2590.03 && round2(basis27.totaleHeffing) === 14500.29);
+check("2027 gedeeltelijke tariefbeperking", approx(berekenHeffing(82000, jaar27, 2027).ibVoorKortingen, schijven2027(81100*.873) + 1181*.1148));
+const hoog = berekenHeffing(100000, jaar27, 2027);
+check("2027 maximale Zvw en beperking", approx(hoog.zvwBijdrage, 82543*.0502) && round2(hoog.totaleHeffing) === 35989.09);
+check("2027 nettoloon", round2(loonVoorJaar(50000,2027).nettoPerJaar) === 39447.98);
+const overstap = berekenLoondienstZzp({ ...jaar27, brutoJaarsalaris:50000, kostenPerJaar:3000, declarabeleUrenPerJaar:1400, reserveringenPerJaar:8000 });
+check("2027 overstap met voorzieningen", round2(overstap.uurtariefKaal) === 36.42 && round2(overstap.uurtariefEerlijk) === 47.76);
+check("2027 netto", round2(berekenNetto({ ...jaar27, omzetPerMaandExcl:5000, kostenPerMaand:500 }).nettoIndicatie) === 3539.74);
+check("2027 reservering", round2(berekenBelastingReserve({ ...jaar27, winstPerMaand:5000 }).perMaand) === 1208.36);
+for (const [weken, doel] of [[0,49.21],[6,55.63]]) {
+  const uit = berekenUurtarief({ ...jaar27, gewenstNettoPerMaand:3500, kostenPerMaand:500, declarabeleUrenPerMaand:100, vrijeWekenPerJaar:weken });
+  check("2027 uurtarief met vrije weken " + weken, !("fout" in uit) && round2(uit.uurtariefExcl) === doel, uit);
+}
+check("Box 3 2027 sparen voor afronding", approx(box3Test({jaar:2027, savings:150000}).tax,89720*.0127*.36));
+check("Box 3 2027 partner en schuld", box3Test({jaar:2027, fiscalPartner:true, savings:110000, debts:8000}).deductibleDebt === 200 && box3Test({jaar:2027, fiscalPartner:true, savings:110000}).tax === 0);
+check("Box 3 2027 belegging", approx(box3Test({jaar:2027,investments:100000}).tax,39720*.0638*.36));
+check("Ritprijs excl.", ritprijs("80","0,45",false,21)?.totaal === 43.56);
+check("Ritprijs incl.", ritprijs("80","0.45",true,21)?.btw === 6.25);
+check("Ritprijs 9%", ritprijs("25","0,40",false,9)?.totaal === 10.9);
+check("Ritprijs afronden halve cent", ritprijs("1,5","0,01",false,21)?.excl === .02);
+check("Ritprijs ongeldig", !ritprijs("12","-1",true,21) && !ritprijs("1","4",false,0) && !ritprijs("1.000","1",true,21));
+const verschil = omzeteffect(8000,8240,"60","58");
+check("Twee uren minder", verschil?.verschil === -20.8 && verschil.heleUren === 59);
+check("Geen gewerkte uren nieuwe maand", omzeteffect(8000,8240,"60","0")?.verschil === -4800);
+check("Maanduren onjuist", !omzeteffect(8000,8240,"0","50") && !omzeteffect(8000,8240,"12","745"));
+check("Daggrens Amsterdam", dagSleutel(new Date("2026-12-31T23:15:00Z")) === "berekenzzp:dag:2027-01-01");
 
 console.log(fails === 0 ? "\nALLE TESTS GESLAAGD" : `\n${fails} TESTS GEFAALD`);
 process.exit(fails === 0 ? 0 : 1);

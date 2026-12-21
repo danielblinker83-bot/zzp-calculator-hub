@@ -11,7 +11,7 @@ import DisclaimerBox from "@/components/DisclaimerBox";
 export const metadata: Metadata = {
   title: "Gratis zzp calculators voor btw, uurtarief en netto inkomen",
   description:
-    "Gratis rekentools voor zzp'ers met de echte tarieven van 2026: btw, uurtarief, bruto-netto, belastingreserve, kilometervergoeding en offertes. Zonder account.",
+    "Bereken gratis je uurtarief, netto inkomen, btw en belastingreserve als zzp’er. Reken met je eigen uren en kosten voor 2026 of 2027. Zonder account.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Gratis zzp calculators | BerekenZZP.nl",
@@ -21,56 +21,76 @@ export const metadata: Metadata = {
 };
 
 const faq = [
-  {
-    vraag: "Zijn deze calculators gratis?",
-    antwoord: "Ja, alle tools op deze site zijn gratis te gebruiken. Je hebt geen account nodig en we slaan je invoer niet op.",
-  },
-  {
-    vraag: "Zijn de uitkomsten exact?",
-    antwoord: "De btw-, marge- en offerteberekeningen zijn rekenkundig exact. De belasting-tools rekenen met de echte schijven, aftrekposten en heffingskortingen van 2026, maar gaan uit van een standaardsituatie; de uitkomst is daarmee een onderbouwde indicatie. Wijkt je situatie af, bijvoorbeeld door een fiscale partner of extra aftrekposten, vraag dan advies aan een boekhouder.",
-  },
-  {
-    vraag: "Zijn de calculators actueel voor 2026?",
-    antwoord: "Ja. De belastingcalculators gebruiken de tarieven van 2026: de box 1-schijven, de zelfstandigenaftrek van €1.200, de mkb-winstvrijstelling van 12,7%, de heffingskortingen en de Zvw-bijdrage van 4,85%. Ook de kilometervergoeding staat op het 2026-tarief van €0,25.",
-  },
-  {
-    vraag: "Voor wie zijn deze tools bedoeld?",
-    antwoord: "Voor zzp'ers, freelancers en kleine ondernemers in Nederland die snel een praktische berekening willen maken zonder ingewikkelde software.",
-  },
-  {
-    vraag: "Wordt mijn invoer opgeslagen?",
-    antwoord: "Nee. Alle berekeningen gebeuren in je eigen browser. Er is geen login en er wordt geen invoer naar een server gestuurd.",
-  },
+  { vraag: "Kan ik zonder account rekenen?", antwoord: "Ja, alle tools zijn gratis. Je rekent in je browser. Je bedragen, klantnamen en teksten gaan niet naar onze server." },
+  { vraag: "Welk belastingjaar moet ik kiezen?", antwoord: "Doe je in 2027 aangifte over 2026? Kies dan 2026. Maak je een begroting voor komend jaar, kies dan 2027. Voor box 3 gebruik je de stand op 1 januari van het gekozen jaar." },
+  { vraag: "Wat kan ik met de uitkomst?", antwoord: "Gebruik de uitkomst om je offerte, tarief of reserve te toetsen. Onze belastingramingen gaan uit van één inkomstenbron en een ondernemer onder de AOW-leeftijd. Bij bijvoorbeeld een baan naast je bedrijf kan je aanslag anders uitvallen." },
+];
+
+const vragen = [
+  ["Wat blijft er netto over?", "Trek je kosten, belasting en buffer af van je omzet.", "/zzp-netto-inkomen-berekenen"],
+  ["Kan mijn tarief omhoog?", "Bereken je indexatie en vergelijk je maandomzet.", "/kennisbank/uurtarief-indexeren#calculator"],
+  ["Wat zet ik op de factuur?", "Reken je kilometers om naar een factuurregel met btw.", "/kennisbank/kilometervergoeding-doorberekenen-klant#ritprijs"],
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-petrol-50 to-white">
-        <div className="container-page py-12 sm:py-16">
-          <p className="text-sm font-semibold uppercase tracking-wide text-petrol-700">
-            Gratis · Zonder account · Direct resultaat
-          </p>
-          <h1 className="mt-2 max-w-3xl text-3xl font-extrabold sm:text-5xl">
-            Gratis zzp calculators voor btw, uurtarief en netto inkomen
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-slate-600">
-            Wat houd je over van een opdracht? Bereken je uurtarief, btw, marge of netto inkomen. De belastingcalculators gebruiken de cijfers van 2026.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/btw-berekenen" className="btn-primary">Btw berekenen</Link>
-            <Link href="/uurtarief-berekenen" className="btn-secondary">Uurtarief berekenen</Link>
-            <Link href="/kennisbank" className="btn-secondary">Blogs & tips lezen</Link>
+      <section className="border-b border-petrol-100 bg-gradient-to-br from-petrol-50 via-white to-amber-50">
+        <div className="container-page grid items-center gap-8 py-9 md:grid-cols-[1.2fr_1fr] md:gap-12 md:py-14">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.15em] text-petrol-700">Gratis zzp calculators · Zonder account</p>
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.06] sm:text-5xl">Wat houd je écht over van die klus?</h1>
+            <p className="mt-4 text-lg leading-relaxed text-slate-700">Je klant betaalt voor een uur. Jij bent ook tijd kwijt aan voorbereiding, reizen en administratie. Reken uit wat je moet vragen voordat je een prijs afspreekt.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link href="/uurtarief-berekenen" className="btn-primary">Bereken mijn uurtarief</Link>
+              <Link href="/btw-berekenen" className="btn-secondary">Btw berekenen</Link>
+            </div>
+            <p className="mt-4 text-sm"><Link href="#tools" className="font-semibold text-petrol-700 underline">Alle tools bekijken ↓</Link></p>
           </div>
-          <div className="mt-5 max-w-2xl text-sm text-slate-700">
-            <strong>Je planning voor 2027</strong> · <Link className="font-medium text-petrol-700 underline" href="/kennisbank/uurtarief-indexeren#calculator">Indexeer je uurtarief</Link> of <Link className="font-medium text-petrol-700 underline" href="/belasting-reserveren-zzp#begroting-2027">controleer je belastingreserve</Link>.
-          </div>
+          <aside className="rounded-3xl bg-petrol-800 p-6 text-white shadow-card sm:p-8">
+            <h2 className="text-lg font-bold text-white">Eén training van een uur</h2>
+            <p className="mt-1 text-sm text-petrol-100">Een voorbeeld uit de praktijk van een trainer</p>
+            <dl className="mt-5 space-y-3 text-sm tabular-nums">
+              <div className="flex justify-between gap-2"><dt>Factuur exclusief btw</dt><dd>€75,00</dd></div>
+              <div className="flex justify-between gap-2"><dt>Training geven</dt><dd>60 min</dd></div>
+              <div className="flex justify-between gap-2"><dt>Voorbereiden en afronden</dt><dd>30 min</dd></div>
+              <div className="border-t border-white/30 pt-4"><dt>Omzet per gewerkt uur</dt><dd className="mt-1 text-4xl font-bold text-amber-400">€50,00</dd></div>
+            </dl>
+            <p className="mt-2 text-sm text-petrol-100">Daar gaan je kosten en belasting nog vanaf.</p>
+          </aside>
+        </div>
+      </section>
+      <nav className="container-page grid gap-4 pt-7 sm:grid-cols-3" aria-label="Veelgestelde rekenvragen">
+        {vragen.map(([vraag, info, href]) => <Link key={href} href={href} className="group rounded-2xl border border-slate-200 p-5 hover:border-petrol-600 hover:bg-petrol-50">
+          <span className="font-bold text-petrol-700 group-hover:underline">{vraag} →</span>
+          <span className="mt-2 block text-sm text-slate-600">{info}</span>
+        </Link>)}
+      </nav>
+      <AdPlaceholderTop />
+
+      {/* Tools */}
+      <section id="tools" className="container-page py-12" aria-labelledby="tools-titel">
+        <h2 id="tools-titel" className="text-2xl font-bold">Alle rekentools en voorbeeldteksten</h2>
+        <p className="mt-1 text-slate-600">Kies een calculator of generator en zie direct je resultaat.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {TOOLS.map((t) => (
+            <ToolCard key={t.slug} tool={t} />
+          ))}
         </div>
       </section>
 
-      <AdPlaceholderTop />
-
+      <section className="bg-mist">
+        <div className="container-page grid items-center gap-6 py-9 sm:grid-cols-[180px_1fr]">
+          <div className="h-40 w-40 shrink-0 overflow-hidden rounded-full ring-4 ring-white sm:h-44 sm:w-44">
+            <Image src="/kennisbank/uurtarief-indexeren.jpg" alt="Daniel Blinker in een oudroze overhemd" width={1536} height={864} sizes="480px" className="h-full w-full origin-top scale-[1.4] object-cover object-[98%_center]" />
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold">Waarom ik BerekenZZP ben begonnen</h2>
+            <p className="my-3 leading-relaxed text-slate-700">Ik ben Daniel Blinker. Bij DB Sport in Rotterdam kon ik precies zien hoeveel trainingen er in mijn agenda stonden. Wat je daar niet aan ziet? Hoeveel tijd er tussen twee afspraken zit en wat je aan het einde van de maand overhoudt. Daarom begin ik hier bij je eigen cijfers.</p>
+            <Link href="/over-ons" className="font-semibold text-petrol-700 underline">Meer over mij en de berekeningen →</Link>
+          </div>
+        </div>
+      </section>
       <section className="container-page border-b border-slate-200 py-8" aria-labelledby="blogs-titel">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="blogs-titel" className="text-2xl font-bold">Nieuwste blogs voor zzp’ers</h2>
@@ -98,63 +118,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Tools */}
-      <section id="tools" className="container-page py-12" aria-labelledby="tools-titel">
-        <h2 id="tools-titel" className="text-2xl font-bold">Alle tools</h2>
-        <p className="mt-1 text-slate-600">Kies een calculator of generator en zie direct je resultaat.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {TOOLS.map((t) => (
-            <ToolCard key={t.slug} tool={t} />
-          ))}
-        </div>
-      </section>
-
-      {/* Hoe werkt het */}
-      <section className="bg-mist py-12" aria-labelledby="hoe-titel">
-        <div className="container-page">
-          <h2 id="hoe-titel" className="text-2xl font-bold">Hoe werkt het?</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            <div className="rounded-2xl bg-white p-5 shadow-card">
-              <p className="text-2xl">1️⃣</p>
-              <h3 className="mt-2 font-bold">Kies een tool</h3>
-              <p className="mt-1 text-sm text-slate-600">Selecteer de calculator of generator die past bij je vraag.</p>
-            </div>
-            <div className="rounded-2xl bg-white p-5 shadow-card">
-              <p className="text-2xl">2️⃣</p>
-              <h3 className="mt-2 font-bold">Vul je cijfers in</h3>
-              <p className="mt-1 text-sm text-slate-600">Voer je bedragen of gegevens in. Geen account, geen opslag.</p>
-            </div>
-            <div className="rounded-2xl bg-white p-5 shadow-card">
-              <p className="text-2xl">3️⃣</p>
-              <h3 className="mt-2 font-bold">Zie direct je resultaat</h3>
-              <p className="mt-1 text-sm text-slate-600">Je krijgt een duidelijke uitkomst met korte uitleg. Kopieer of download waar handig.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Voor wie + waarom */}
-      <section className="container-page grid gap-10 py-12 sm:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-bold">Voor wie is deze site?</h2>
-          <p className="mt-3 text-slate-600">
-            Voor zzp&apos;ers, freelancers en kleine ondernemers in Nederland. Of je nu net begint of al jaren onderneemt: soms wil je gewoon snel een cijfer. Wat kost dit inclusief btw? Welk uurtarief past bij mijn doel? Hoeveel zet ik apart voor de Belastingdienst? Daar zijn deze tools voor.
-          </p>
-        </div>
-        <div>
-          <h2 className="text-2xl font-bold">Waarom deze calculators gebruiken?</h2>
-          <ul className="mt-3 space-y-2 text-slate-600">
-            <li>• Gratis en zonder account</li>
-            <li>• Rekent met de echte belastingtarieven van 2026</li>
-            <li>• Werkt direct in je browser, ook op je telefoon</li>
-            <li>• Duidelijke uitkomsten met uitleg en bronvermelding</li>
-            <li>• Geen opslag van je invoer</li>
-          </ul>
-        </div>
-      </section>
-
       {/* FAQ */}
-      <section className="container-page pb-12">
+      <section className="container-page py-12">
         <div className="max-w-2xl"><FAQ items={faq} /></div>
         <div className="mt-8 max-w-2xl">
           <DisclaimerBox>

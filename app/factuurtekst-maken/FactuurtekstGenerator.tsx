@@ -1,5 +1,6 @@
 "use client";
 
+import { useRekenteller } from "@/components/useRekenteller";
 import { useState } from "react";
 import InputField from "@/components/InputField";
 import SelectField from "@/components/SelectField";
@@ -14,12 +15,14 @@ export default function FactuurtekstGenerator() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [teksten, setTeksten] = useState<string[] | null>(null);
 
+  const tel = useRekenteller("factuurtekst");
   function genereer() {
     const e: Record<string, string> = {};
     if (dienst.trim() === "") e.dienst = "Omschrijf kort je dienst of product.";
     if (periode.trim() === "") e.periode = "Vul de periode in, bijvoorbeeld juni 2026.";
     setErrors(e);
     if (Object.keys(e).length > 0) { setTeksten(null); return; }
+    tel();
     setTeksten(maakFactuurteksten({ dienst: dienst.trim(), periode: periode.trim(), klantType, toon }));
   }
 

@@ -1,4 +1,6 @@
 "use client";
+import JaarKeuze from "@/components/JaarKeuze";
+import type { Jaar } from "@/lib/calc/jaar";
 import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
@@ -9,6 +11,7 @@ import { parseNumber, formatEUR, formatPct } from "@/lib/format";
 import { berekenBelastingReserve, BelastingResultaat } from "@/lib/calc/belasting";
 
 export default function BelastingCalculator() {
+  const [jaar, kies] = useState<Jaar>(2027);
   const tel = useRekenteller("belasting");
   const [winst, setWinst] = useState("");
   const [marge, setMarge] = useState("");
@@ -34,6 +37,7 @@ export default function BelastingCalculator() {
     setResultaat(
       berekenBelastingReserve({
         winstPerMaand: winstN!,
+        belastingjaar: jaar,
         urencriterium,
         startersaftrek: starter,
         margePct: margeN!,
@@ -50,11 +54,12 @@ export default function BelastingCalculator() {
   }
 
   const copyText = resultaat
-    ? `Reserveren per maand: ${formatEUR(resultaat.perMaand)}\nPer kwartaal: ${formatEUR(resultaat.perKwartaal)}\nPer jaar: ${formatEUR(resultaat.perJaar)}\nDit kwartaal incl. btw-afdracht: ${formatEUR(resultaat.totaalDitKwartaal)}`
+    ? `Belastingjaar ${jaar}\nReserveren per maand: ${formatEUR(resultaat.perMaand)}\nPer kwartaal: ${formatEUR(resultaat.perKwartaal)}\nPer jaar: ${formatEUR(resultaat.perJaar)}\nDit kwartaal incl. btw-afdracht: ${formatEUR(resultaat.totaalDitKwartaal)}`
     : "";
 
   return (
-    <div>
+    <div onChange={() => { setResultaat(null); setErrors({}); }}>
+      <JaarKeuze jaar={jaar} kies={j => { kies(j); setResultaat(null); setErrors({}); }} />
       <div className="grid gap-4 sm:grid-cols-3">
         <InputField id="winst" label="Winst per maand" value={winst} onChange={setWinst} placeholder="Bijv. 4500" suffix="€" error={errors.winst} />
         <InputField id="marge" label="Veiligheidsmarge" value={marge} onChange={setMarge} placeholder="Bijv. 10" suffix="%" optional error={errors.marge} />
@@ -73,7 +78,7 @@ export default function BelastingCalculator() {
         <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
           <input
             type="checkbox"
-            checked={starter}
+            checked={starter && urencriterium}
             onChange={(e) => setStarter(e.target.checked)}
             disabled={!urencriterium}
             className="h-4 w-4 rounded border-slate-300 text-petrol-700 focus:ring-petrol-600 disabled:opacity-40"
@@ -91,7 +96,7 @@ export default function BelastingCalculator() {
       {resultaat && (
         <div className="mt-6">
           <div className="grid gap-3 sm:grid-cols-3">
-            <ResultCard label="Per maand apart zetten" value={formatEUR(resultaat.perMaand)} highlight sub={`Effectieve druk ${formatPct(resultaat.effectieveDruk * 100)} van je winst (2026)`} />
+            <ResultCard label="Per maand apart zetten" value={formatEUR(resultaat.perMaand)} highlight sub={`Effectieve druk ${formatPct(resultaat.effectieveDruk * 100)} van je winst (${jaar})`} />
             <ResultCard label="Per kwartaal" value={formatEUR(resultaat.perKwartaal)} />
             <ResultCard label="Per jaar" value={formatEUR(resultaat.perJaar)} />
           </div>
@@ -101,7 +106,7 @@ export default function BelastingCalculator() {
             </div>
           )}
           <p className="mt-3 text-sm text-slate-600">
-            Berekend met de tarieven en heffingskortingen van 2026, uitgaande van winst als enig inkomen.
+            Berekend met de tarieven en heffingskortingen van {jaar}, uitgaande van winst als enig inkomen.
             Zet dit bedrag direct na binnenkomst van je omzet op een aparte rekening.
           </p>
         </div>

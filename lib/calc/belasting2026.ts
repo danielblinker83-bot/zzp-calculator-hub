@@ -95,6 +95,7 @@ function ibOverBelastbareWinst(belastbaar: number): number {
 
 function algemeneHeffingskorting(verzamelinkomen: number): number {
   const c = CIJFERS_2026;
+  if (verzamelinkomen > c.schijf2Grens) return 0;
   if (verzamelinkomen <= c.ahkAfbouwStart) return c.ahkMax;
   const korting = c.ahkMax - c.ahkAfbouwPct * (verzamelinkomen - c.ahkAfbouwStart);
   return Math.max(0, korting);
@@ -102,7 +103,7 @@ function algemeneHeffingskorting(verzamelinkomen: number): number {
 
 function arbeidskorting(arbeidsinkomen: number): number {
   const c = CIJFERS_2026;
-  if (arbeidsinkomen <= 0) return 0;
+  if (arbeidsinkomen <= 0 || arbeidsinkomen > c.akNihilVanaf) return 0;
   if (arbeidsinkomen <= c.akKnik1) return c.akOpbouw1Pct * arbeidsinkomen;
   if (arbeidsinkomen <= c.akKnik2) return c.akKnik1Bedrag + c.akOpbouw2Pct * (arbeidsinkomen - c.akKnik1);
   if (arbeidsinkomen <= c.akKnik3) return c.akKnik2Bedrag + c.akOpbouw3Pct * (arbeidsinkomen - c.akKnik2);
@@ -114,19 +115,18 @@ export function berekenHeffing2026(winstPerJaar: number, opties: Heffing2026Opti
   const c = CIJFERS_2026;
   const winst = Math.max(0, winstPerJaar);
 
-  // Ondernemersaftrek kan de winst niet negatief maken.
-  let restWinst = winst;
-  const zka = opties.urencriterium ? Math.min(c.zelfstandigenaftrek, restWinst) : 0;
-  restWinst -= zka;
-  const sa = opties.urencriterium && opties.startersaftrek ? Math.min(c.startersaftrek, restWinst) : 0;
-  restWinst -= sa;
+  // Alleen bij recht op startersaftrek mag deze combinatie de winst negatief maken.
+  const sa = opties.urencriterium && opties.startersaftrek ? c.startersaftrek : 0;
+  const zka = !opties.urencriterium ? 0 : sa ? c.zelfstandigenaftrek : Math.min(c.zelfstandigenaftrek, winst);
+  const restWinst = winst - zka - sa;
 
   const mkb = restWinst * c.mkbWinstvrijstelling;
   const belastbareWinst = restWinst - mkb;
 
-  const ibVoor = ibOverBelastbareWinst(belastbareWinst);
+  const beperkt = Math.max(0, winst - Math.max(c.schijf2Grens, belastbareWinst));
+  const ibVoor = ibOverBelastbareWinst(belastbareWinst) + beperkt * (c.schijf3Tarief - c.schijf2Tarief);
   const ahk = belastbareWinst > 0 ? algemeneHeffingskorting(belastbareWinst) : 0;
-  const ak = arbeidskorting(belastbareWinst);
+  const ak = arbeidskorting(winst);
   const ib = Math.max(0, ibVoor - ahk - ak);
 
   const zvw = Math.min(belastbareWinst, c.zvwMaxInkomen) * c.zvwPct;
@@ -180,19 +180,3 @@ export function berekenNettoLoondienst(brutoPerJaar: number): Loondienst2026Resu
     effectieveDruk: bruto > 0 ? ib / bruto : 0,
   };
 }
-
-// Controle met testgetallen (handmatig nagerekend met de tabellen hierboven):
-//
-// 1) Winst 60.000, urencriterium, geen startersaftrek:
-//    ZKA 1.200 -> 58.800; mkb 12,7% = 7.467,60 -> belastbaar 51.332,40.
-//    IB: 38.883 x 35,75% = 13.900,67 + 12.449,40 x 37,56% = 4.675,99 -> 18.576,67.
-//    AHK: 3.115 - 6,398% x 21.596,40 = 1.733,26.
-//    AK (afbouw): 5.685 - 6,51% x 5.740,40 = 5.311,30.
-//    IB na kortingen: 11.532,10. Zvw: 4,85% x 51.332,40 = 2.489,62.
-//    Totale heffing 14.021,73; netto 45.978,27; druk ~23,4%.
-//
-// 2) Winst 30.000, urencriterium, geen startersaftrek:
-//    ZKA 1.200 -> 28.800; mkb 3.657,60 -> belastbaar 25.142,40.
-//    IB: 25.142,40 x 35,75% = 8.988,41. AHK: 3.115 (onder afbouwgrens).
-//    AK (schijf 2): 996 + 31,009% x 13.177,40 = 5.082,18.
-//    IB na kortingen: 791,23. Zvw: 1.219,41. Totaal 2.010,63; netto 27.989,37; druk ~6,7%.

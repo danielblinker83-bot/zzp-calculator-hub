@@ -11,8 +11,8 @@ function verstuur(pad: string) {
   }).catch(() => { /* Rekenen werkt ook als de telling is geblokkeerd. */ });
 }
 
-export function useRekenteller(tool: Rekentool) {
+export function useRekenteller(tool: Rekentool, doel: "uitkomst" | "mailconcept" | "mailklik" = "uitkomst") {
   const tel = useMemo(() => maakTeller(tool, verstuur), [tool]);
   useEffect(() => { tel("open"); }, [tel]);
-  return () => { tel("open"); tel("uitkomst"); };
+  return () => { tel("open"); tel(doel); };
 }

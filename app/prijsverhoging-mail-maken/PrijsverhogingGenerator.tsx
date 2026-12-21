@@ -1,5 +1,6 @@
 "use client";
 
+import { useRekenteller } from "@/components/useRekenteller";
 import { useState } from "react";
 import InputField from "@/components/InputField";
 import SelectField from "@/components/SelectField";
@@ -13,6 +14,7 @@ export default function PrijsverhogingGenerator({ indexatie }: {
 }) {
   const basis = indexatie?.huidig.toFixed(2).replace(".", ",") ?? "";
   const aangepast = indexatie?.tarief.toFixed(2).replace(".", ",") ?? "";
+  const tel = useRekenteller(indexatie ? "indexmail" : "prijsmail", "mailconcept");
   const [bedrijf, setBedrijf] = useState("");
   const [klant, setKlant] = useState("");
   const [oud, setOud] = useState(basis);
@@ -35,6 +37,7 @@ export default function PrijsverhogingGenerator({ indexatie }: {
     setErrors(e);
     if (Object.keys(e).length > 0) { setOutput(null); return; }
 
+    tel();
     setOutput(
       maakPrijsverhogingMail({
         bedrijfsnaam: bedrijf.trim(),

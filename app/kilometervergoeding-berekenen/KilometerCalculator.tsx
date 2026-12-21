@@ -43,7 +43,7 @@ export default function KilometerCalculator() {
     : "";
 
   return (
-    <div>
+    <div onChange={() => { setResultaat(null); setErrors({}); }}>
       <div className="grid gap-4 sm:grid-cols-3">
         <InputField id="km" label="Aantal kilometers (per rit)" value={km} onChange={setKm} placeholder="Bijv. 45" suffix="km" error={errors.km} />
         <InputField id="vergoeding" label="Vergoeding per kilometer" value={vergoeding} onChange={setVergoeding} placeholder="Bijv. 0,25" suffix="€/km" error={errors.vergoeding} />

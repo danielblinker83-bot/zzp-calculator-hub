@@ -1,16 +1,16 @@
+import JaarUitleg from "@/components/JaarUitleg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CalculatorLayout from "@/components/CalculatorLayout";
 import UurtariefCalculator from "./UurtariefCalculator";
 
 export const metadata: Metadata = {
-  title: "Uurtarief berekenen als zzp'er (2026) | Met echte belastingtarieven",
-  description:
-    "Bereken je minimale uurtarief als zzp'er met de belastingtarieven van 2026. Vanuit je gewenste netto inkomen, kosten en declarabele uren naar een richtprijs per uur.",
+  title: "Uurtarief berekenen als zzp’er in 2026 en 2027",
+  description: "Bereken welk uurtarief past bij je gewenste netto inkomen, kosten, vakantie en declarabele uren. Bekijk het tarief exclusief en inclusief 21% btw.",
   alternates: { canonical: "/uurtarief-berekenen" },
   openGraph: {
-    title: "Uurtarief berekenen als zzp'er (2026)",
-    description: "Bereken een realistisch uurtarief met de belastingtarieven van 2026.",
+    title: "Uurtarief berekenen als zzp’er in 2026 en 2027",
+    description: "Bereken welk uurtarief past bij je gewenste netto inkomen, kosten, vakantie en declarabele uren. Bekijk het tarief exclusief en inclusief 21% btw.",
     url: "/uurtarief-berekenen",
   },
 };
@@ -24,7 +24,7 @@ const faq = [
   {
     vraag: "Hoe bereken ik mijn uurtarief vanuit een gewenst netto inkomen?",
     antwoord:
-      "Bepaal eerst welke winst je nodig hebt om na inkomstenbelasting en Zvw-bijdrage je netto doel over te houden. Tel daar je zakelijke kosten bij op voor je omzetdoel, en deel dat door je effectieve declarabele uren per maand. Deze calculator doet die stappen automatisch met de tarieven van 2026.",
+      "Bepaal eerst welke winst je nodig hebt om na inkomstenbelasting en Zvw-bijdrage je netto doel over te houden. Tel daar je zakelijke kosten bij op voor je omzetdoel, en deel dat door je effectieve declarabele uren per maand. Deze calculator doet die stappen automatisch met de tarieven van het gekozen jaar.",
   },
   {
     vraag: "Waarom rekent de tool met declarabele uren en niet met gewerkte uren?",
@@ -32,14 +32,14 @@ const faq = [
       "Niet elk gewerkt uur kun je factureren. Reserveer tijd voor je eigen administratie en het vinden van klanten. Voor klantgebonden voorbereiding en reistijd bepaalt je afspraak welke uren je in rekening brengt. Onderbouw je verwachte declarabele uren met je agenda en urenregistratie.",
   },
   {
-    vraag: "Hoeveel belasting betaal ik als zzp'er in 2026?",
+    vraag: "Hoeveel belasting betaal ik als zzp’er in 2027?",
     antwoord:
-      "Dat hangt af van je winst. In 2026 betaal je in box 1 35,75% tot €38.883, 37,56% tot €78.426 en 49,50% daarboven, plus 4,85% Zvw-bijdrage. Daar staan de zelfstandigenaftrek (€1.200), de mkb-winstvrijstelling (12,7%) en de heffingskortingen tegenover. Bij een winst van €60.000 kom je effectief op zo'n 23% uit; bij €30.000 op ongeveer 7%.",
+      "Je betaalt in box 1 een oplopend tarief over je belastbaar inkomen. Aftrekposten en heffingskortingen hebben invloed op de uitkomst. Ook de bijdrage Zvw telt mee in het tarief dat je nodig hebt.",
   },
   {
     vraag: "Wat is het urencriterium en waarom vraagt de calculator ernaar?",
     antwoord:
-      "Het urencriterium betekent dat je minimaal 1.225 uur per jaar aan je onderneming besteedt. Alleen dan heb je recht op de zelfstandigenaftrek van €1.200 (2026) en eventueel de startersaftrek van €2.123. Voldoe je er niet aan, dan betaal je meer belasting en moet je uurtarief dus iets hoger liggen om hetzelfde netto over te houden.",
+      "Doorgaans moet je minimaal 1.225 uur in het kalenderjaar aan je onderneming besteden. Ook administratie en acquisitie kunnen meetellen. Er kunnen aanvullende voorwaarden gelden, zoals meer tijd aan je onderneming besteden dan aan ander werk.",
   },
   {
     vraag: "Moet ik vakantie en ziekte meenemen in mijn uurtarief?",
@@ -49,7 +49,7 @@ const faq = [
   {
     vraag: "Is de uitkomst van deze calculator financieel advies?",
     antwoord:
-      "Nee. De berekening gebruikt de echte tarieven en kortingen van 2026, maar gaat uit van een standaardsituatie: winst als enig inkomen, geen fiscale partner en geen extra aftrekposten. Je werkelijke situatie kan afwijken. Gebruik de uitkomst als onderbouwde richtprijs en leg je definitieve tarief voor aan je boekhouder als je twijfelt.",
+      "Het is een indicatie voor winst als enige inkomen. Ga voor een offerte ook na wat je opdracht kost, welke risico’s je loopt en welke vergoeding je wilt overhouden.",
   },
 ];
 
@@ -58,7 +58,7 @@ export default function Page() {
     <CalculatorLayout
       slug="uurtarief-berekenen"
       h1="Uurtarief berekenen als zzp'er"
-      intro="Wat moet je per uur vragen om netto over te houden wat jij wilt? Vul je gewenste inkomen, kosten en declarabele uren in. De calculator rekent met de echte belastingtarieven van 2026 en geeft direct een richtprijs per uur, exclusief en inclusief btw."
+      intro="Wat moet je per uur vragen om aan het eind van de maand genoeg over te houden? Vul je netto doel, kosten en uren in. Je ziet welk uurtarief daarbij past en wat vrije weken met dat bedrag doen."
       tool={<UurtariefCalculator />}
       uitleg={
         <div className="space-y-6 text-slate-600">
@@ -76,91 +76,11 @@ export default function Page() {
             en vakantie één keer in de berekening verwerkt.
           </p>
           <section>
-            <h2 className="text-xl font-bold text-ink">Hoe de berekening werkt</h2>
-            <p className="mt-2">
-              De calculator rekent terug vanuit je doel. Stel dat je netto €3.500 per maand wilt
-              overhouden, ofwel €42.000 per jaar. De calculator zoekt dan eerst uit welke winst je
-              daarvoor nodig hebt, rekening houdend met de inkomstenbelasting en de Zvw-bijdrage
-              van 2026. Bij dit voorbeeld komt dat uit op een winst van ongeveer €52.400 per jaar,
-              omdat je over die winst zo'n €10.400 aan belasting en premies kwijt bent.
-            </p>
-            <p className="mt-2">
-              Bij die winst tel je je zakelijke kosten op. Reken je €500 kosten per maand, dan wordt
-              je omzetdoel ongeveer €58.400 per jaar, ofwel zo'n €4.870 per maand. Werk je 100
-              declarabele uren per maand, dan is je minimale uurtarief dus ongeveer €49 exclusief
-              btw. Neem je 6 vrije weken per jaar op, dan stijgt dat naar zo'n €55, omdat je
-              hetzelfde jaardoel in minder factureerbare uren moet halen.
-            </p>
+            <h2 className="text-xl font-bold text-ink">Wat moet je vragen voor €3.500 netto per maand?</h2>
+            <p className="mt-2">Stel dat je in 2027 elke maand €500 kosten hebt en 100 uur kunt factureren. Je hebt recht op zelfstandigenaftrek, gebruikt geen startersaftrek en rekent zonder extra buffer. Voor €3.500 netto heb je dan circa €59.054 omzet per jaar nodig. Dat komt neer op ongeveer €49,21 per uur exclusief btw.</p>
+            <p className="mt-2">Stop je zes weken per jaar met factureren? Bij hetzelfde werktempo stijgt het tarief naar ongeveer €55,63. Zijn die vrije weken al van je gemiddelde uren afgetrokken, vul dan bij vrije weken nul in.</p>
           </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-ink">De belastingcijfers van 2026 in deze berekening</h2>
-            <p className="mt-2">
-              Anders dan calculators die met een vast reserveringspercentage werken, rekent deze
-              tool met de werkelijke tarieven en kortingen van 2026:
-            </p>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[480px] border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 text-left">
-                    <th className="py-2 pr-4 font-semibold text-ink">Onderdeel</th>
-                    <th className="py-2 font-semibold text-ink">2026</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">Box 1, schijf 1 (t/m €38.883)</td>
-                    <td className="py-2">35,75%</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">Box 1, schijf 2 (€38.883 – €78.426)</td>
-                    <td className="py-2">37,56%</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">Box 1, schijf 3 (vanaf €78.426)</td>
-                    <td className="py-2">49,50%</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">Zelfstandigenaftrek</td>
-                    <td className="py-2">€1.200 (bij urencriterium)</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">Startersaftrek</td>
-                    <td className="py-2">€2.123 (maximaal 3x in eerste 5 jaar)</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">Mkb-winstvrijstelling</td>
-                    <td className="py-2">12,7% van de winst na ondernemersaftrek</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">Algemene heffingskorting</td>
-                    <td className="py-2">maximaal €3.115</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">Arbeidskorting</td>
-                    <td className="py-2">maximaal €5.685</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4">Zvw-bijdrage zelfstandigen</td>
-                    <td className="py-2">4,85% (tot een inkomen van €79.409)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-ink">Wat is er in 2026 veranderd?</h2>
-            <p className="mt-2">
-              De grootste verandering voor zzp'ers is de zelfstandigenaftrek: die daalde van €2.470
-              in 2025 naar €1.200 in 2026, en zakt in 2027 verder naar €900. Daarmee betaal je bij
-              gelijke winst meer belasting dan vorig jaar. De Zvw-bijdrage daalde juist van 5,26%
-              naar 4,85%. Het tarief in de eerste schijf ging licht omlaag (van 35,82% naar 35,75%)
-              en dat in de tweede schijf licht omhoog (van 37,48% naar 37,56%). De heffingskortingen
-              stegen mee met de inflatie. Per saldo houdt een gemiddelde zzp'er iets minder over dan
-              in 2025; reden te meer om je uurtarief opnieuw door te rekenen.
-            </p>
-          </section>
+          <JaarUitleg />
 
           <section>
             <h2 className="text-xl font-bold text-ink">Vergeet de onzichtbare kosten niet</h2>
@@ -214,7 +134,7 @@ export default function Page() {
         </div>
       }
       faq={faq}
-      disclaimerTekst="De belastingberekening gebruikt de tarieven en heffingskortingen van 2026 en gaat uit van winst uit onderneming als enig inkomen, zonder fiscale partner of aanvullende aftrekposten. De uitkomst is een onderbouwde indicatie, geen belastingaangifte of financieel advies."
+      disclaimerTekst="Indicatie voor het gekozen belastingjaar. Controleer je situatie bij de Belastingdienst of een adviseur, vooral als je meerdere inkomstenbronnen hebt of de AOW-leeftijd bereikt."
     />
   );
 }

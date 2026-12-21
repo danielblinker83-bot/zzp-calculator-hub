@@ -1,10 +1,12 @@
 "use client";
 
+import { useRekenteller } from "@/components/useRekenteller";
 import { useState } from "react";
 import InputField from "@/components/InputField";
 import { SITE } from "@/lib/site";
 
 export default function ContactForm() {
+  const tel = useRekenteller("contact", "mailklik");
   const [naam, setNaam] = useState("");
   const [email, setEmail] = useState("");
   const [bericht, setBericht] = useState("");
@@ -21,6 +23,7 @@ export default function ContactForm() {
 
     const onderwerp = encodeURIComponent(`Bericht via ${SITE.name} van ${naam.trim()}`);
     const body = encodeURIComponent(`${bericht.trim()}\n\nNaam: ${naam.trim()}\nE-mail: ${email.trim()}`);
+    tel();
     window.location.href = `mailto:${SITE.email}?subject=${onderwerp}&body=${body}`;
     setVerzonden(true);
   }
@@ -30,7 +33,7 @@ export default function ContactForm() {
       <div className="rounded-2xl border border-petrol-100 bg-petrol-50 p-6">
         <p className="font-semibold text-petrol-700">Je e-mailprogramma wordt geopend</p>
         <p className="mt-1 text-sm text-slate-600">
-          Je bericht staat klaar in je eigen e-mailprogramma; verstuur hem daar om hem te verzenden.
+          Je bericht staat klaar in je eigen e-mailprogramma. Verstuur het daar zelf.
           Opent er niets? Mail dan rechtstreeks naar {SITE.email}.
         </p>
       </div>

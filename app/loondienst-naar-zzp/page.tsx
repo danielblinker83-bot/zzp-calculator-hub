@@ -1,15 +1,16 @@
+import JaarUitleg from "@/components/JaarUitleg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CalculatorLayout from "@/components/CalculatorLayout";
 import LoondienstZzpCalculator from "./LoondienstZzpCalculator";
 
 export const metadata: Metadata = {
-  title: "Van loondienst naar zzp: welk uurtarief evenaart je salaris? (2026)",
+  title: "Van loondienst naar zzp in 2026 of 2027",
   description:
-    "Reken je bruto jaarsalaris om naar het zzp-uurtarief en de winst die je nodig hebt om hetzelfde over te houden. Met de belastingtarieven van 2026.",
+    "Zet je bruto jaarsalaris om naar een zzp-uurtarief. Vergelijk je nettoloon met en zonder budget voor pensioen, ziekte en vakantie.",
   alternates: { canonical: "/loondienst-naar-zzp" },
   openGraph: {
-    title: "Van loondienst naar zzp berekenen (2026)",
+    title: "Van loondienst naar zzp berekenen in 2026 en 2027",
     description: "Welk uurtarief en welke winst evenaren je huidige salaris?",
     url: "/loondienst-naar-zzp",
   },
@@ -19,17 +20,17 @@ const faq = [
   {
     vraag: "Wat moet ik als zzp'er verdienen om mijn salaris te evenaren?",
     antwoord:
-      "Minder winst dan je brutosalaris, maar een hoger bedrag dan je nettoloon. Met een bruto jaarsalaris van €50.000 houd je netto ongeveer €39.140 over. Als zzp'er heb je daarvoor zo'n €47.607 winst nodig, omdat de zelfstandigenaftrek en mkb-winstvrijstelling je belastingdruk verlagen. Reken je pensioen, arbeidsongeschiktheid en een buffer mee, dan ligt het benodigde bedrag flink hoger. Vul je eigen salaris in de calculator in voor jouw cijfers.",
+      "Bij €50.000 bruto per jaar ramen we het nettoloon voor 2027 op €39.448. Met recht op zelfstandigenaftrek en zonder startersaftrek vraagt dat ongeveer €47.988 winst. Pensioen en andere voorzieningen komen daar nog bij.",
   },
   {
     vraag: "Hoe reken ik mijn salaris om naar een zzp-uurtarief?",
     antwoord:
-      "Bepaal eerst het nettoloon dat je nu overhoudt, zoek de zzp-winst die datzelfde netto oplevert, tel je zakelijke kosten erbij op voor je omzetdoel, en deel dat door je declarabele uren per jaar. Bij €50.000 bruto en 1.400 declarabele uren komt het kale uurtarief op ongeveer €34 exclusief btw. De calculator doet die stappen met de tarieven van 2026 automatisch.",
+      "Zoek de winst die je huidige nettoloon oplevert. Tel je zakelijke kosten erbij op en deel het resultaat door de uren die je per jaar kunt factureren. Doe dat ook eens met een maand minder werk.",
   },
   {
-    vraag: "Waarom heb ik als zzp'er minder winst nodig dan mijn brutosalaris?",
+    vraag: "Waarom is mijn brutoloon geen goed omzetdoel?",
     antwoord:
-      "Omdat je als ondernemer belastingvoordelen hebt die een werknemer niet heeft: de zelfstandigenaftrek (€1.200 in 2026) en de mkb-winstvrijstelling (12,7% van de winst). Daardoor betaal je over dezelfde winst minder inkomstenbelasting dan een werknemer over hetzelfde brutobedrag. Let op: dat voordeel wordt kleiner nu de zelfstandigenaftrek jaarlijks daalt.",
+      "Bij omzet moet je nog rekening houden met kosten. De heffing over je winst hangt onder meer af van je ondernemersaftrek en de mkb-winstvrijstelling. Ook betaal je zelf de bijdrage Zvw.",
   },
   {
     vraag: "Is een gelijk nettoloon genoeg om over te stappen?",
@@ -39,12 +40,12 @@ const faq = [
   {
     vraag: "Hoeveel declarabele uren moet ik per jaar rekenen?",
     antwoord:
-      "Veel minder dan de 2.080 uur van een fulltime baan. Als zzp'er besteed je tijd aan acquisitie, administratie en offertes die je niet factureert. 1.200 tot 1.500 declarabele uren per jaar is voor de meeste fulltime zzp'ers realistisch. Reken je met te veel uren, dan komt je uurtarief te laag uit en haal je je inkomensdoel niet.",
+      "Neem een representatieve maand. Tel alleen uren op die je echt kon factureren. Vermenigvuldig die uitkomst met je aantal werkmaanden en houd rekening met ziekte en rustige weken.",
   },
   {
     vraag: "Houdt deze berekening rekening met de Zvw-bijdrage?",
     antwoord:
-      "Ja, aan de zzp-kant. Als ondernemer betaal je zelf de inkomensafhankelijke bijdrage Zvw (4,85% in 2026) via de aanslag; die zit in de benodigde winst verwerkt. Bij een werknemer betaalt de werkgever die bijdrage, dus die is niet van het nettoloon afgetrokken. Daardoor is de vergelijking op nettoloon eerlijk.",
+      "Ja. Als ondernemer betaal je doorgaans via een aanslag. Bij loon gaat het model uit van een werkgeversheffing. De aparte premie voor je zorgverzekering zit aan beide kanten buiten de berekening.",
   },
   {
     vraag: "Klopt de berekening als ik parttime blijf werken naast mijn onderneming?",
@@ -58,7 +59,7 @@ export default function Page() {
     <CalculatorLayout
       slug="loondienst-naar-zzp"
       h1="Van loondienst naar zzp: wat moet je verdienen?"
-      intro="Overweeg je de stap naar zzp'er en vraag je je af welk uurtarief je nodig hebt om er niet op achteruit te gaan? Vul je huidige bruto jaarsalaris in en zie welke winst en welk uurtarief je oude nettoloon evenaren, berekend met de tarieven van 2026."
+      intro="Welk tarief heb je nodig om je nettoloon te evenaren? Vul je bruto jaarsalaris inclusief vakantiegeld in. Kijk daarna wat er verandert als je zelf geld apart zet voor pensioen en ziekte."
       tool={<LoondienstZzpCalculator />}
       uitleg={
         <div className="space-y-6 text-slate-600">
@@ -69,39 +70,11 @@ export default function Page() {
             </Link>.
           </p>
           <section>
-            <h2 className="text-xl font-bold text-ink">Je oude salaris is niet je nieuwe omzet</h2>
-            <p className="mt-2">
-              De meest gemaakte denkfout bij de overstap naar zzp: je oude brutosalaris delen door
-              het aantal werkuren en dat je uurtarief noemen. Zo werkt het niet. Als werknemer
-              krijg je een brutosalaris waar loonheffing op wordt ingehouden; wat overblijft is je
-              netto. Als zzp'er heb je omzet, daar gaan kosten en belasting vanaf, en je regelt zelf
-              wat een werkgever eerst voor je deed. De juiste vraag is daarom niet "wat verdiende
-              ik", maar "welke winst levert mij hetzelfde netto op, en wat kost het mij om alles zelf
-              te regelen".
-            </p>
-            <p className="mt-2">
-              Een rekenvoorbeeld met de cijfers van 2026. Verdien je nu €50.000 bruto per jaar
-              (inclusief vakantiegeld), dan houd je daarvan netto ongeveer €39.140 over, oftewel
-              €3.262 per maand. Om datzelfde netto als zzp'er over te houden heb je een winst van
-              ongeveer €47.607 nodig. Dat is minder dan je brutosalaris, en dat komt door je
-              ondernemersvoordelen. Werk je 1.400 declarabele uren per jaar zonder noemenswaardige
-              kosten, dan is je kale uurtarief zo'n €34 exclusief btw.
-            </p>
+            <h2 className="text-xl font-bold text-ink">Wat wordt een salaris van €50.000 per jaar?</h2>
+            <p className="mt-2">Bij €50.000 bruto inclusief vakantiegeld ramen we je nettoloon in 2027 op €39.448. We laten de werknemerspremie voor pensioen hier buiten beschouwing. Met recht op zelfstandigenaftrek en zonder startersaftrek heb je als zzp’er ongeveer €47.988 winst nodig om hetzelfde over te houden.</p>
+            <p className="mt-2">Tel €3.000 zakelijke kosten bij die winst op. Deel €50.988 door 1.400 declarabele uren en je komt uit op €36,42 per uur exclusief btw.</p>
           </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-ink">Waarom je minder winst nodig hebt dan je brutosalaris</h2>
-            <p className="mt-2">
-              Een ondernemer heeft belastingvoordelen die een werknemer niet heeft. Over je winst
-              gaan eerst de zelfstandigenaftrek (€1.200 in 2026) en de mkb-winstvrijstelling van
-              12,7% eraf voordat de belasting wordt berekend. Daardoor betaal je over €47.607 winst
-              ongeveer evenveel belasting als een werknemer over €50.000 bruto. Bij lagere inkomens
-              is het verschil groter, bij hogere inkomens kleiner. Belangrijk: dit voordeel krimpt,
-              want de zelfstandigenaftrek daalt van €2.470 in 2025 naar €1.200 in 2026 en €900 in
-              2027.
-            </p>
-          </section>
-
+          <JaarUitleg />
           <section>
             <h2 className="text-xl font-bold text-ink">De eerlijke vergelijking: wat een werkgever stil voor je betaalt</h2>
             <p className="mt-2">
@@ -116,11 +89,7 @@ export default function Page() {
               <li>Werkgeverspremies voor werknemersverzekeringen</li>
             </ul>
             <p className="mt-2">
-              Tel je bijvoorbeeld €8.000 per jaar op voor pensioen, een AOV en een buffer, plus
-              €3.000 aan zakelijke kosten, dan stijgt het benodigde uurtarief in ons voorbeeld van
-              €34 naar ruim €46 exclusief btw. Dat is geen luxe, maar de prijs van hetzelfde
-              vangnet dat je in loondienst gratis had. Vul die bedragen in de calculator in bij
-              "pensioen, AOV en buffer", dan zie je meteen het eerlijke tarief.
+              Wil je daarnaast €8.000 per jaar uit je netto inkomen reserveren? Dan stijgt het tarief bij dezelfde kosten en uren naar ongeveer €47,76 exclusief btw. De calculator verwerkt deze reservering als netto doel. Er is geen fiscale aftrek voor premies meegerekend.
             </p>
           </section>
 
@@ -130,7 +99,7 @@ export default function Page() {
               <li>Het brutosalaris delen door 2.080 uur en dat je uurtarief noemen; je vergeet belasting, kosten en niet-declarabele tijd.</li>
               <li>Alleen het nettoloon evenaren en pensioen, AOV en vakantie vergeten.</li>
               <li>Rekenen met te veel declarabele uren, waardoor het tarief op papier laag genoeg lijkt.</li>
-              <li>Het krimpende ondernemersvoordeel negeren: de zelfstandigenaftrek daalt elk jaar.</li>
+              <li>Bedragen uit verschillende belastingjaren door elkaar gebruiken.</li>
               <li>Geen buffer aanhouden voor magere maanden, terwijl je inkomen als zzp'er schommelt.</li>
             </ul>
           </section>
@@ -157,7 +126,7 @@ export default function Page() {
         </div>
       }
       faq={faq}
-      disclaimerTekst="De berekening gebruikt de tarieven en heffingskortingen van 2026 en gaat uit van je inkomen als enige bron, zonder fiscale partner of aanvullende aftrekposten. Het loondienst-nettoloon is een vereenvoudigde indicatie (brutosalaris als belastbaar inkomen, zonder pensioenpremie of 30%-regeling). De uitkomst is een onderbouwde indicatie, geen financieel advies."
+      disclaimerTekst="De berekening gebruikt de tarieven en heffingskortingen van het gekozen jaar en gaat uit van je inkomen als enige bron, zonder fiscale partner of aanvullende aftrekposten. Het loondienst-nettoloon is een vereenvoudigde indicatie (brutosalaris als belastbaar inkomen, zonder pensioenpremie of 30%-regeling). De uitkomst is een onderbouwde indicatie, geen financieel advies."
     />
   );
 }

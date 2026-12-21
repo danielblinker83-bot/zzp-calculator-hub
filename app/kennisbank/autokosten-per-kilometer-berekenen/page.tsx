@@ -68,7 +68,7 @@ export default function Page() {
       <section id="zakelijke-rit" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Hoe gebruik je je kilometerprijs als zzp’er?</h2>
         <p className="mt-2">Gebruik je geschatte kilometerprijs bij het maken van je offerte. Wil je weten wat op de factuur komt, kijk dan naar het tarief dat je met de klant hebt afgesproken. Lees hoe je <Link href="/kennisbank/kilometervergoeding-doorberekenen-klant" className={link}>reiskosten doorberekent aan je klant</Link>.</p>
-        <p className="mt-2">Voor ondernemers voor de inkomstenbelasting geldt in 2026 voor zakelijke ritten met een privévervoermiddel een aftrek van €0,25 per kilometer. In het voorbeeld is dat 80 × €0,25 = €20 minder winst voor de aangifte. Met de <Link href="/kilometervergoeding-berekenen" className={link}>kilometercalculator</Link> reken je dit bedrag na of vul je het afgesproken klanttarief in.</p>
+        <p className="mt-2">Voor ondernemers voor de inkomstenbelasting geldt in 2026 en 2027 voor zakelijke ritten met een privévervoermiddel een aftrek van €0,25 per kilometer. In het voorbeeld is dat 80 × €0,25 = €20 minder winst voor de aangifte. Met de <Link href="/kilometervergoeding-berekenen" className={link}>kilometercalculator</Link> reken je de aftrek na. Voor je klant kun je de <Link href="/kennisbank/kilometervergoeding-doorberekenen-klant#ritprijs" className={link}>ritprijs met btw berekenen en de factuurregel kopiëren</Link>.</p>
       </section>
     </ArtikelLayout>
   );

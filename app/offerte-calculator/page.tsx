@@ -69,6 +69,7 @@ export default function Page() {
             </Link>{" "}
             en wat je per uur overhoudt als het werk uitloopt.
           </p>
+          <p>Ga je naar de klant toe? <Link href="/kennisbank/kilometervergoeding-doorberekenen-klant#ritprijs" className="font-medium text-petrol-700 underline">Bereken je reiskosten met btw</Link> en neem bij hetzelfde btw-tarief het bedrag exclusief btw één keer op in je offerte.</p>
           <section>
             <h2 className="text-xl font-bold text-ink">Hoe de berekening werkt</h2>
             <p className="mt-2">

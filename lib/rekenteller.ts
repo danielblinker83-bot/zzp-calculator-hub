@@ -1,9 +1,10 @@
 export const rekentools = [
   "belasting", "box3", "btw", "indexatie", "kilometers",
-  "loondienst", "marge", "netto", "offerte", "uurtarief",
+  "loondienst", "marge", "netto", "offerte", "uurtarief", "ritprijs",
+  "omzeteffect", "indexmail", "prijsmail", "contact", "partner", "factuurtekst", "herinnering",
 ] as const;
 export type Rekentool = typeof rekentools[number];
-export type Actie = "open" | "uitkomst";
+export type Actie = "open" | "uitkomst" | "mailconcept" | "mailklik";
 
 // Eén paar tellers per gemonteerde tool, zonder kenmerken van de bezoeker.
 export function maakTeller(tool: Rekentool, stuur: (pad: string) => void) {

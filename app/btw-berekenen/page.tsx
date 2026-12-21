@@ -4,13 +4,13 @@ import CalculatorLayout from "@/components/CalculatorLayout";
 import BtwCalculator from "./BtwCalculator";
 
 export const metadata: Metadata = {
-  title: "Btw berekenen 2026 | Van exclusief naar inclusief (en terug)",
+  title: "Btw berekenen van exclusief naar inclusief en terug",
   description:
-    "Bereken je btw voor 2026: 21%, 9% of 0%, van exclusief naar inclusief en omgekeerd. Gratis rekentool met direct het btw-bedrag en het totaalbedrag.",
+    "Bereken je btw bij 21%, 9% of 0%, van exclusief naar inclusief en omgekeerd. Gratis rekentool met direct het btw-bedrag en het totaalbedrag.",
   alternates: { canonical: "/btw-berekenen" },
   openGraph: {
-    title: "Btw berekenen 2026 | Van exclusief naar inclusief (en terug)",
-    description: "Bereken snel 21%, 9% of 0% btw, van en naar inclusief. Actueel voor 2026.",
+    title: "Btw berekenen van exclusief naar inclusief en terug",
+    description: "Bereken snel 21%, 9% of 0% btw, van en naar inclusief.",
     url: "/btw-berekenen",
   },
 };
@@ -34,7 +34,7 @@ const faq = [
   {
     vraag: "Moet ik als zzp'er altijd btw op mijn factuur zetten?",
     antwoord:
-      "Alleen als je btw-plichtig bent en niet onder de kleineondernemersregeling (KOR) valt. Val je wel onder de KOR, dan breng je geen btw in rekening en vermeld je op je factuur dat de KOR van toepassing is.",
+      "Het hangt af van je prestatie, je klant en je btw-regeling. Controleer of een vrijstelling, verlegging of het nultarief geldt. Bij de KOR breng je voor de vrijgestelde omzet geen btw in rekening.",
   },
   {
     vraag: "Wat is het verschil tussen btw en omzetbelasting?",
@@ -63,7 +63,7 @@ export default function Page() {
     <CalculatorLayout
       slug="btw-berekenen"
       h1="Btw berekenen"
-      intro="Bereken in een paar seconden hoeveel btw je moet rekenen of hebt betaald. Kies of je van exclusief naar inclusief rekent of andersom, selecteer 21%, 9% of 0% en zie direct het btw-bedrag en het totaal, actueel voor 2026."
+      intro="Bereken in een paar seconden hoeveel btw je moet rekenen of hebt betaald. Kies of je van exclusief naar inclusief rekent of andersom, selecteer 21%, 9% of 0% en zie direct het btw-bedrag en het totaal."
       tool={<BtwCalculator />}
       uitleg={
         <div className="space-y-6 text-slate-600">
@@ -98,10 +98,9 @@ export default function Page() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink">De btw-tarieven in 2026</h2>
+            <h2 className="text-xl font-bold text-ink">Welk btw-tarief moet ik kiezen?</h2>
             <p className="mt-2">
-              Nederland kent drie btw-tarieven. Deze tarieven zijn in 2026 niet gewijzigd ten
-              opzichte van voorgaande jaren.
+              Bekijk de <a className="font-medium text-petrol-700 underline" href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_berekenen_aan_uw_klanten/btw_berekenen/btw_tarief/btw_tarief">btw-tarieven per dienst of product</a> bij de Belastingdienst. Het nultarief en een vrijstelling hebben verschillende gevolgen voor de aftrek van voorbelasting.
             </p>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full min-w-[420px] border-collapse text-sm">
@@ -130,13 +129,9 @@ export default function Page() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink">Wat is er in 2026 veranderd?</h2>
+            <h2 className="text-xl font-bold text-ink">Wat als je boven de omzetgrens van de KOR komt?</h2>
             <p className="mt-2">
-              De hoogte van de btw-tarieven zelf is voor 2026 ongewijzigd gebleven: 21%, 9% en 0%.
-              Wel is de omzetgrens van de kleineondernemersregeling (KOR) voor 2026 gelijk
-              gebleven op €20.000 per kalenderjaar, terwijl sinds 2025 de verplichte deelnametermijn
-              van drie jaar is vervallen. Je kunt je dus op elk moment weer afmelden voor de KOR als
-              je omzet groeit of je situatie verandert.
+              Heb je al €19.750 omzet die meetelt voor de KOR en komt er een opdracht bij van €500? Ook de levering of dienst waarmee je boven €20.000 uitkomt valt buiten de KOR. Meld je bij overschrijding direct af. Voor vrijwillig afmelden gelden andere termijnen. Bekijk de <a className="text-petrol-700 underline" href="https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/afmelden-kor">voorwaarden voor afmelden bij de Belastingdienst</a>.
             </p>
           </section>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import OmzetEffect from "./OmzetEffect";
 import InputField from "@/components/InputField";
 import PrijsverhogingGenerator from "@/app/prijsverhoging-mail-maken/PrijsverhogingGenerator";
 import { formatEUR } from "@/lib/format";
@@ -72,6 +73,7 @@ export default function IndexCalculator() {
           </div>
         )}
       </div>
+      {uitkomst && <OmzetEffect key={uitkomst.huidig + "-" + uitkomst.tarief} oud={uitkomst.huidig} nieuw={uitkomst.tarief} />}
       {uitkomst && uitkomst.verschil > 0 && (
         <div className="mt-4">
           <button type="button" className="btn-secondary" aria-expanded={mail} onClick={() => openMail(!mail)}>

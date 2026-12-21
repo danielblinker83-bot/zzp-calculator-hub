@@ -27,9 +27,14 @@ export default function Page() {
         </section>
 
         <section>
+          <h2 className="text-xl font-bold text-ink">Bezoek aan de website</h2>
+          <p className="mt-2">Voor inzicht in bezoekersaantallen en paginaweergaven gebruiken we bij activering <a className="underline" href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>. Vercel gebruikt hiervoor een tijdelijke hash op basis van technische verzoekgegevens, zonder advertentiecookies. De pagina-URL in de meting bevat alleen het vaste pad van een bekende pagina. We verwijderen zoekparameters en fragmenten. De meting blijft uit bij Do Not Track of Global Privacy Control.</p>
+        </section>
+
+        <section>
           <h2 className="text-xl font-bold text-ink">Hoe vaak worden de calculators gebruikt?</h2>
-          <p className="mt-2">Om onze rekentools te verbeteren tellen we per keer dat je een calculator opent maximaal twee gebeurtenissen. We tellen het openen en de eerste berekening na je eigen invoer. Bij een direct bijgewerkte tool telt de eerste geldige aanpassing. Een volgend bezoek kan opnieuw meetellen.</p>
-          <p className="mt-2">Je browser stuurt voor deze telling alleen de naam van de tool en het soort gebeurtenis naar onze eigen site. We gebruiken hiervoor de tijdelijke technische logs van onze hostingprovider. We sturen geen invoer of uitkomsten mee en gebruiken hiervoor geen cookies of bezoekersnummer. De telling staat uit als je browser Do Not Track of Global Privacy Control doorgeeft.</p>
+          <p className="mt-2">We tellen hoe vaak een rekenhulp, tekstgenerator of contactoptie op de pagina wordt geladen. Per keer tellen we maximaal één eerste geldige berekening, gegenereerde tekst of klik om te mailen. Een klik vertelt ons niet of je de mail hebt verzonden. Opnieuw openen kan opnieuw meetellen.</p>
+          <p className="mt-2">Je browser stuurt alleen een vaste naam en actie naar onze eigen site. We gebruiken hiervoor tijdelijke technische logs bij de hostingprovider. Bij ingeschakelde dagopslag bewaren we per dag alleen totalen per functie en actie, maximaal 90 dagen. De telling bevat geen invoer, uitkomsten, cookies of bezoekersnummer. De telling staat uit bij Do Not Track of Global Privacy Control.</p>
         </section>
 
         <section>

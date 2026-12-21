@@ -1,16 +1,16 @@
+import JaarUitleg from "@/components/JaarUitleg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CalculatorLayout from "@/components/CalculatorLayout";
 import BelastingCalculator from "./BelastingCalculator";
 
 export const metadata: Metadata = {
-  title: "Hoeveel belasting apart zetten als zzp'er? (2026) | Calculator",
-  description:
-    "Bereken met de tarieven van 2026 hoeveel je als zzp'er per maand, kwartaal en jaar apart zet voor inkomstenbelasting en Zvw. Geen vuistregel maar echt rekenwerk.",
+  title: "Belasting reserveren als zzp’er in 2026 en 2027",
+  description: "Bereken hoeveel je als zzp’er per maand apart zet voor inkomstenbelasting en Zvw. Neem ook je veiligheidsmarge en btw-afdracht mee.",
   alternates: { canonical: "/belasting-reserveren-zzp" },
   openGraph: {
-    title: "Hoeveel belasting apart zetten als zzp'er? (2026)",
-    description: "Bereken je belastingreserve per maand, kwartaal en jaar met de tarieven van 2026.",
+    title: "Belasting reserveren als zzp’er in 2026 en 2027",
+    description: "Bereken hoeveel je als zzp’er per maand apart zet voor inkomstenbelasting en Zvw. Neem ook je veiligheidsmarge en btw-afdracht mee.",
     url: "/belasting-reserveren-zzp",
   },
 };
@@ -19,12 +19,12 @@ const faq = [
   {
     vraag: "Hoeveel procent van mijn winst moet ik apart zetten als zzp'er?",
     antwoord:
-      "De veelgehoorde vuistregel van 30 tot 40 procent is voor de meeste zzp'ers te ruim. Met de tarieven van 2026 betaal je bij €30.000 winst effectief zo'n 7%, bij €54.000 ongeveer 21% en bij €90.000 rond de 32%. Deze calculator rekent het exacte percentage voor jouw winst uit; wil je zekerheid inbouwen, voeg dan een veiligheidsmarge van 10% toe.",
+      "Bereken je verwachte jaarwinst en deel de geschatte inkomstenbelasting en Zvw-bijdrage samen door je winst. Bij €60.000 winst in 2027 is dat in ons voorbeeld circa 24,2%. Je aftrek, andere inkomsten en het belastingjaar bepalen je eigen percentage.",
   },
   {
     vraag: "Telt btw ook mee als belastingreserve?",
     antwoord:
-      "Nee. De btw op je facturen is nooit van jou geweest: je int hem voor de Belastingdienst en draagt hem per kwartaal af. Zet het btw-bedrag van elke factuur direct apart, bovenop je reserve voor inkomstenbelasting en Zvw. De calculator telt beide voor je op als je je btw-afdracht invult.",
+      "Houd btw apart van je inkomstenbelasting en Zvw. Bij de btw-aangifte verreken je doorgaans de btw die je in rekening bracht met de btw die je mag aftrekken. Vul bij de calculator het te betalen bedrag voor het kwartaal in.",
   },
   {
     vraag: "Wanneer betaal ik inkomstenbelasting als zzp'er?",
@@ -44,7 +44,7 @@ const faq = [
   {
     vraag: "Moet ik ook reserveren als ik weinig winst maak?",
     antwoord:
-      "Bij een lage winst valt de aanslag mee: door de heffingskortingen, zelfstandigenaftrek en mkb-winstvrijstelling betaal je in 2026 bij bijvoorbeeld €22.000 winst maar zo'n €460 inkomstenbelasting; de Zvw-bijdrage van 4,85% komt daar wel altijd bij. Vul je winst in de calculator in en je ziet direct of en hoeveel je opzij moet zetten.",
+      "Ook bij een lage winst kun je een bijdrage Zvw verschuldigd zijn. Controleer je voorlopige aanslag en werk je verwachting bij als opdrachten wegvallen of erbij komen.",
   },
   {
     vraag: "Wat gebeurt er als ik te weinig heb gereserveerd?",
@@ -59,7 +59,7 @@ const faq = [
   {
     vraag: "Klopt deze berekening als ik naast mijn onderneming ook in loondienst werk?",
     antwoord:
-      "Dan is de uitkomst een ondergrens. Deze calculator gaat uit van je winst als enig inkomen. Heb je daarnaast een baan, dan stapelt dat inkomen bovenop je winst, waardoor je eerder in een hogere belastingschijf valt en je winst zwaarder wordt belast. Ook zijn de heffingskortingen vaak al (deels) verrekend via je loon. Reserveer in dat geval ruimer, of vraag een voorlopige aanslag aan waarin je beide inkomens opgeeft, zodat de Belastingdienst het totaal goed berekent.",
+      "De calculator gaat uit van winst als enige inkomen. Heb je ook loon, dan kunnen schijven, heffingskortingen en het maximum voor de bijdrage Zvw anders uitpakken. Neem beide inkomens op in je voorlopige aanslag.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function Page() {
     <CalculatorLayout
       slug="belasting-reserveren-zzp"
       h1="Hoeveel belasting apart zetten als zzp'er?"
-      intro="Voorkom verrassingen bij je aangifte. Vul je gemiddelde maandwinst in en zie direct hoeveel je per maand, kwartaal en jaar opzij zet voor inkomstenbelasting en Zvw-bijdrage, berekend met de echte tarieven van 2026 in plaats van een vuistregel."
+      intro="Je hebt een goede maand gedraaid. Hoeveel kun je opnemen en hoeveel moet er op je belastingrekening blijven staan? Vul je gemiddelde maandwinst in en kies het belastingjaar. Je ziet een raming per maand, kwartaal en jaar, met de btw apart."
       tool={<BelastingCalculator />}
       uitleg={
         <div className="space-y-6 text-slate-600">
@@ -93,80 +93,16 @@ export default function Page() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink">Hoe de berekening werkt</h2>
-            <p className="mt-2">
-              Als zzp'er betaal je inkomstenbelasting en de bijdrage Zvw over je winst, vaak pas
-              maanden na afloop van het jaar. Deze calculator rekent je maandwinst om naar een
-              jaarwinst en berekent daarover de werkelijke heffing van 2026: eerst gaan de
-              zelfstandigenaftrek (€1.200) en de mkb-winstvrijstelling (12,7%) van de winst af,
-              daarna wordt de belasting per schijf berekend en verminderd met de algemene
-              heffingskorting en de arbeidskorting. Daar komt de Zvw-bijdrage van 4,85% bij.
-            </p>
-            <p className="mt-2">
-              Een voorbeeld. Bij een winst van €4.500 per maand (€54.000 per jaar) bedraagt de
-              totale heffing in 2026 ongeveer €11.124 per jaar. Dat is €927 per maand, ofwel een
-              effectieve druk van zo'n 21% van je winst; flink minder dan de vuistregel van 35%
-              die je vaak hoort. Bij een winst van €2.500 per maand is de druk zelfs maar
-              ongeveer 7%, dankzij de heffingskortingen. Andersom geldt het ook: boven de
-              €78.426 belastbare winst betaal je over elke extra euro 49,5%.
-            </p>
+            <h2 className="text-xl font-bold text-ink">Hoeveel reserveer je bij €5.000 winst per maand?</h2>
+            <p className="mt-2">Bij €60.000 jaarwinst in 2027 komt de raming uit op €11.910 inkomstenbelasting en €2.590 bijdrage Zvw. Samen ongeveer €14.500 per jaar, of €1.208 per maand. We gaan uit van recht op zelfstandigenaftrek, zonder startersaftrek of andere inkomsten.</p>
+            <p className="mt-2">Betaal je elke maand al €800 via voorlopige aanslagen voor beide bedragen samen? Dan resteert ongeveer €408 per maand. De calculator laat de volledige reserve zien. Verwerk wat je al hebt betaald dus één keer in je eigen planning.</p>
           </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-ink">Reserveren in 2026: wat je opzij zet per winstniveau</h2>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[480px] border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 text-left">
-                    <th className="py-2 pr-4 font-semibold text-ink">Winst per maand</th>
-                    <th className="py-2 pr-4 font-semibold text-ink">Reserveren per maand (2026)</th>
-                    <th className="py-2 font-semibold text-ink">Effectieve druk</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">€2.500</td>
-                    <td className="py-2 pr-4">± €168</td>
-                    <td className="py-2">± 7%</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">€4.500</td>
-                    <td className="py-2 pr-4">± €927</td>
-                    <td className="py-2">± 21%</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="py-2 pr-4">€6.000</td>
-                    <td className="py-2 pr-4">± €1.651</td>
-                    <td className="py-2">± 28%</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4">€7.500</td>
-                    <td className="py-2 pr-4">± €2.376</td>
-                    <td className="py-2">± 32%</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-2 text-sm">
-              Uitgangspunten: urencriterium gehaald, geen startersaftrek, winst als enig inkomen.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-ink">Wat is er in 2026 veranderd?</h2>
-            <p className="mt-2">
-              De zelfstandigenaftrek daalde van €2.470 (2025) naar €1.200 (2026); bij dezelfde
-              winst reserveer je dit jaar dus iets meer dan vorig jaar. De Zvw-bijdrage ging
-              omlaag van 5,26% naar 4,85%, de heffingskortingen stegen licht mee met de inflatie
-              en de schijfgrenzen schoven op. Reken je reservering daarom elk jaar opnieuw uit,
-              zeker nu de zelfstandigenaftrek in 2027 verder daalt naar €900.
-            </p>
-          </section>
+          <JaarUitleg />
 
           <section>
             <h2 className="text-xl font-bold text-ink">Veelgemaakte fouten bij belasting reserveren</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>De btw-ontvangsten als omzet behandelen en uitgeven. Die 21% op je factuur moet er bij de kwartaalaangifte weer uit.</li>
+              <li>De btw-ontvangsten als omzet behandelen en uitgeven. Het bedrag voor je aangifte hangt ook af van je aftrekbare voorbelasting.</li>
               <li>Een vast percentage blijven hanteren zonder je reservering opnieuw te berekenen als je winstverwachting verandert.</li>
               <li>Reserveren over je omzet in plaats van over je winst, waardoor je onnodig veel vastzet.</li>
               <li>Geen rekening houden met de voorlopige aanslag: wie die maandelijks betaalt, hoeft daarnaast niet ook nog het volle bedrag te reserveren.</li>
@@ -202,7 +138,7 @@ export default function Page() {
         </div>
       }
       faq={faq}
-      disclaimerTekst="De berekening gebruikt de tarieven en heffingskortingen van 2026 en gaat uit van winst uit onderneming als enig inkomen, zonder fiscale partner of aanvullende aftrekposten. De uitkomst is een onderbouwde indicatie, geen belastingaangifte of financieel advies."
+      disclaimerTekst="Indicatie voor het gekozen belastingjaar. Controleer je situatie bij de Belastingdienst of een adviseur, vooral als je meerdere inkomstenbronnen hebt of de AOW-leeftijd bereikt."
     />
   );
 }

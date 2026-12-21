@@ -1,4 +1,6 @@
 "use client";
+import JaarKeuze from "@/components/JaarKeuze";
+import type { Jaar } from "@/lib/calc/jaar";
 import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
@@ -9,6 +11,7 @@ import { parseNumber, formatEUR } from "@/lib/format";
 import { berekenLoondienstZzp, LoondienstZzpResultaat } from "@/lib/calc/loondienstZzp";
 
 export default function LoondienstZzpCalculator() {
+  const [jaar, kies] = useState<Jaar>(2027);
   const tel = useRekenteller("loondienst");
   const [bruto, setBruto] = useState("");
   const [uren, setUren] = useState("1400");
@@ -39,6 +42,7 @@ export default function LoondienstZzpCalculator() {
         declarabeleUrenPerJaar: urenN!,
         kostenPerJaar: kostenN!,
         reserveringenPerJaar: reserveringenN!,
+        belastingjaar: jaar,
         urencriterium,
       })
     );
@@ -52,7 +56,7 @@ export default function LoondienstZzpCalculator() {
 
   const heeftReservering = resultaat && resultaat.winstNodigEerlijk > resultaat.winstNodigKaal + 1;
   const copyText = resultaat
-    ? `Netto loondienst: ${formatEUR(resultaat.nettoLoondienstPerMaand)} per maand\n` +
+    ? `Belastingjaar ${jaar}\nNetto loondienst: ${formatEUR(resultaat.nettoLoondienstPerMaand)} per maand\n` +
       `Zzp-winst nodig (gelijk netto): ${formatEUR(resultaat.winstNodigKaal)} per jaar\n` +
       `Uurtarief nodig (gelijk netto): ${formatEUR(resultaat.uurtariefKaal)} excl. btw` +
       (heeftReservering
@@ -61,7 +65,8 @@ export default function LoondienstZzpCalculator() {
     : "";
 
   return (
-    <div>
+    <div onChange={() => { setResultaat(null); setErrors({}); }}>
+      <JaarKeuze jaar={jaar} kies={j => { kies(j); setResultaat(null); setErrors({}); }} />
       <div className="grid gap-4 sm:grid-cols-2">
         <InputField id="bruto" label="Huidig bruto jaarsalaris (incl. vakantiegeld)" value={bruto} onChange={setBruto} placeholder="Bijv. 50000" suffix="€" error={errors.bruto} />
         <InputField id="uren" label="Declarabele uren per jaar" value={uren} onChange={setUren} placeholder="Bijv. 1400" suffix="uur" error={errors.uren} />
@@ -111,7 +116,7 @@ export default function LoondienstZzpCalculator() {
           )}
 
           <p className="mt-4 text-sm text-slate-600">
-            Berekend met de tarieven en heffingskortingen van 2026, uitgaande van je inkomen als enige
+            Berekend met de tarieven en heffingskortingen van {jaar}, uitgaande van je inkomen als enige
             bron. Het is een onderbouwde indicatie, geen financieel advies. Een werkgever betaalt
             daarnaast premies en pensioen die je als zzp'er zelf regelt; vul die bij pensioen, AOV en
             buffer in voor een eerlijker beeld.

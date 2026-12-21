@@ -6,13 +6,13 @@ import { artikelBySlug, artikelMetadata } from "@/lib/kennisbank";
 const artikel = artikelBySlug("wat-is-een-goed-uurtarief-als-zzper")!;
 
 export const metadata: Metadata = artikelMetadata(artikel, {
-  title: "Wat is een goed uurtarief als zzp'er? | Zo bereken je het (2026)",
+  title: "Wat is een goed uurtarief als zzp'er? | Zo bereken je het",
 });
 
 const toc: TocItem[] = [
   { id: "geen-vast-tarief", label: "Er bestaat geen goed uurtarief, wel een berekening" },
   { id: "terugrekenen", label: "Reken terug vanuit je gewenste inkomen" },
-  { id: "tabel", label: "Wat je nodig hebt per inkomenswens" },
+  { id: "tabel", label: "Uurtarief bij €48.000 omzet" },
   { id: "declarabele-uren", label: "De valkuil van declarabele uren" },
   { id: "onzichtbare-kosten", label: "Vergeet je onzichtbare kosten niet" },
   { id: "markt", label: "De markt bepaalt de bovengrens" },
@@ -23,12 +23,12 @@ const faq = [
   {
     vraag: "Wat is een gemiddeld uurtarief voor een zzp'er?",
     antwoord:
-      "Gemiddelden zeggen weinig, want ze lopen uiteen van rond de €35 voor uitvoerende beroepen tot €100 of meer voor gespecialiseerd advieswerk. Belangrijker dan het gemiddelde is je eigen ondergrens: het tarief waaronder je je kosten, belasting en gewenste inkomen niet meer dekt. Die ondergrens reken je uit; de markt bepaalt hoeveel je daarboven kunt vragen.",
+      "Dat verschilt per vak en opdracht. Kijk bij een vergelijking ook naar voorbereiding, materiaalkosten en reistijd. Een tarief voor een losse afspraak kun je lastig vergelijken met een tarief voor een hele dag werk.",
   },
   {
     vraag: "Hoe bereken ik mijn minimale uurtarief?",
     antwoord:
-      "Bepaal welke winst je nodig hebt om na belasting je gewenste netto over te houden, tel je zakelijke kosten erbij op, en deel dat door je declarabele uren per jaar. Wil je netto €3.000 per maand en werk je 1.400 declarabele uren, dan kom je met de tarieven van 2026 op ongeveer €34 per uur exclusief btw. Reken je eigen situatie na met de uurtarief calculator.",
+      "Bepaal welke jaarwinst je nodig hebt voor je netto doel, tel je zakelijke kosten erbij op en deel door je declarabele uren. Bij €48.000 benodigde omzet en 1.200 declarabele uren is dat €40 per uur exclusief btw.",
   },
   {
     vraag: "Is €50 per uur genoeg als zzp'er?",
@@ -38,12 +38,12 @@ const faq = [
   {
     vraag: "Moet ik mijn uurtarief inclusief of exclusief btw noemen?",
     antwoord:
-      "Naar zakelijke klanten noem je je tarief exclusief btw; die rekenen de btw toch terug. Naar particulieren vermeld je het bedrag inclusief btw, want dat is wat zij betalen. Je verdienste zit in beide gevallen in het bedrag exclusief btw.",
+      "Bij zakelijke klanten is het gebruikelijk om een prijs exclusief btw te noemen. Geef duidelijk aan wat erbij komt. Laat consumenten vooraf de totale prijs zien, inclusief eventuele btw.",
   },
   {
     vraag: "Hoe vaak moet ik mijn uurtarief verhogen?",
     antwoord:
-      "Minstens jaarlijks, al is het maar met de inflatie. Je kosten stijgen en je belastingdruk verandert; in 2026 daalde bijvoorbeeld de zelfstandigenaftrek, waardoor je bij hetzelfde tarief netto minder overhoudt. Reken je tarief elk jaar opnieuw door en kondig een verhoging op tijd aan bij vaste klanten.",
+      "Controleer je tarief bij een nieuw contract, hogere kosten of minder beschikbare uren. Volg voor een aanpassing bij bestaande klanten de afspraken in je overeenkomst.",
   },
 ];
 
@@ -51,10 +51,10 @@ export default function Page() {
   return (
     <ArtikelLayout
       artikel={artikel}
-      intro="Bijna elke beginnende zzp'er stelt deze vraag, en het eerlijke antwoord is: er bestaat geen vast goed tarief. Wel een goede manier om het te berekenen. Zo bepaal je een uurtarief dat je kosten, je belasting en je gewenste inkomen dekt, met voorbeelden voor 2026."
+      intro="Bijna elke beginnende zzp'er stelt deze vraag, en het eerlijke antwoord is: er bestaat geen vast goed tarief. Wel een goede manier om het te berekenen. Zo bepaal je een uurtarief dat je kosten, je belasting en je gewenste inkomen dekt, met een voorbeeld bij €48.000 omzet."
       inhoudsopgave={toc}
       faq={faq}
-      disclaimerTekst="De bedragen in dit artikel zijn berekend met de tarieven en heffingskortingen van 2026, uitgaande van winst als enig inkomen. Het zijn onderbouwde indicaties, geen financieel advies."
+      disclaimerTekst="De voorbeelden gaan over omzet exclusief btw. Kosten, belasting en eigen reserveringen bepalen je netto inkomen."
     >
       <section id="geen-vast-tarief" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Er bestaat geen goed uurtarief, wel een goede berekening</h2>
@@ -71,50 +71,25 @@ export default function Page() {
       <section id="terugrekenen" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Reken terug vanuit je gewenste inkomen</h2>
         <p className="mt-2">
-          De betrouwbaarste methode werkt van achter naar voren. Stel dat je netto €3.000 per maand
-          wilt overhouden. Met de tarieven van 2026 heb je daarvoor een winst van ruim €42.000
-          per jaar nodig, want over die winst betaal je zo'n €6.400 aan inkomstenbelasting en
-          Zvw-bijdrage. Daar tel je je zakelijke kosten bij op, bijvoorbeeld €400 per maand, wat je
-          omzetdoel op ongeveer €47.000 per jaar brengt. Werk je 1.400 declarabele uren per jaar, dan
-          is je minimale uurtarief zo'n €34 exclusief btw.
+          Stel dat je per jaar €48.000 omzet nodig hebt om je kosten, belasting en eigen inkomen te dekken. Bij 1.200 declarabele uren is dat €40 per uur exclusief btw. Kun je er maar 960 factureren, dan is €50 nodig voor dezelfde omzet. Met de <Link className="text-petrol-700 underline" href="/uurtarief-berekenen">uurtariefcalculator</Link> bepaal je welk omzetdoel bij jouw netto inkomen past.
         </p>
       </section>
 
       <section id="tabel" className="scroll-mt-20">
-        <h2 className="text-xl font-bold text-ink">Wat je nodig hebt per inkomenswens</h2>
-        <p className="mt-2">
-          De volgende tabel laat het minimale uurtarief zien voor een paar veelvoorkomende situaties,
-          berekend met de tarieven van 2026 en het urencriterium.
-        </p>
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-left">
-                <th className="py-2 pr-4 font-semibold text-ink">Gewenst netto p/m</th>
-                <th className="py-2 pr-4 font-semibold text-ink">Kosten p/m</th>
-                <th className="py-2 pr-4 font-semibold text-ink">Declarabele uren p/m</th>
-                <th className="py-2 font-semibold text-ink">Uurtarief (excl. btw)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4">€2.500</td><td className="py-2 pr-4">€300</td><td className="py-2 pr-4">120</td><td className="py-2">± €25</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4">€3.000</td><td className="py-2 pr-4">€400</td><td className="py-2 pr-4">117</td><td className="py-2">± €34</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4">€3.500</td><td className="py-2 pr-4">€500</td><td className="py-2 pr-4">100</td><td className="py-2">± €49</td></tr>
-              <tr><td className="py-2 pr-4">€3.000</td><td className="py-2 pr-4">€400</td><td className="py-2 pr-4">80</td><td className="py-2">± €49</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h2 className="text-xl font-bold text-ink">Hoeveel moet je per uur vragen voor €48.000 omzet?</h2>
+        <table className="mt-3 w-full text-left text-sm">
+          <thead><tr><th scope="col">Uren per jaar</th><th scope="col">Gemiddeld per maand</th><th scope="col">Excl. btw</th></tr></thead>
+          <tbody>{[800, 960, 1200, 1500].map(uren => <tr key={uren} className="border-t border-slate-200">
+            <th className="py-2 text-left font-medium" scope="row">{uren.toLocaleString("nl-NL")}</th>
+            <td>{(uren/12).toLocaleString("nl-NL", { maximumFractionDigits: 1 })}</td><td>€{48000/uren}</td>
+          </tr>)}</tbody>
+        </table>
       </section>
 
       <section id="declarabele-uren" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">De grootste valkuil: te veel declarabele uren</h2>
         <p className="mt-2">
-          Kijk naar de laatste twee rijen. Dezelfde inkomenswens van €3.000 netto vraagt €34 per uur
-          bij 117 declarabele uren, maar €49 per uur bij 80 uur. Het verschil is enorm, en juist hier
-          gaat het vaak mis. Niet elk gewerkt uur is factureerbaar: acquisitie, offertes, administratie
-          en reistijd betaal je zelf. De meeste fulltime zzp'ers factureren tussen de 1.000 en 1.500
-          uur per jaar, niet de 2.080 uur van een fulltime baan. Reken je met te veel declarabele uren,
-          dan lijkt je tarief laag genoeg, maar haal je je jaardoel nooit.
+          Leg vier weken lang je agenda naast je facturen. Heb je 40 uur gewerkt en 26 uur kunnen factureren? Dan is 65% van je tijd declarabel. Reken met die verhouding en houd apart rekening met vrije weken. Kijk ook naar drukke én rustige maanden.
         </p>
       </section>
 

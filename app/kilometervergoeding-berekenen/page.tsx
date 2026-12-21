@@ -4,32 +4,32 @@ import CalculatorLayout from "@/components/CalculatorLayout";
 import KilometerCalculator from "./KilometerCalculator";
 
 export const metadata: Metadata = {
-  title: "Kilometervergoeding berekenen (2026: €0,25 per km) | Calculator",
+  title: "Kilometervergoeding berekenen in 2026 en 2027",
   description:
-    "Bereken je kilometerbedrag per rit, maand en jaar. Voor zakelijke ritten met privévervoer geldt in 2026 €0,25 fiscale aftrek per kilometer.",
+    "Bereken je kilometerbedrag per rit, maand en jaar. Voor zakelijke ritten met privévervoer geldt in 2026 en 2027 €0,25 fiscale aftrek per kilometer.",
   alternates: { canonical: "/kilometervergoeding-berekenen" },
   openGraph: {
-    title: "Kilometervergoeding berekenen (2026: €0,25 per km)",
-    description: "Bereken je vergoeding per rit, per maand en per jaar met het 2026-tarief.",
+    title: "Kilometervergoeding berekenen in 2026 en 2027",
+    description: "Bereken je vergoeding per rit, maand en jaar. Kies €0,25 of je eigen tarief.",
     url: "/kilometervergoeding-berekenen",
   },
 };
 
 const faq = [
   {
-    vraag: "Hoeveel is de kilometervergoeding in 2026?",
+    vraag: "Hoeveel is de kilometeraftrek in 2026 en 2027?",
     antwoord:
-      "De maximale onbelaste kilometervergoeding is in 2026 verhoogd naar €0,25 per kilometer, met terugwerkende kracht vanaf 1 januari 2026. In 2025 was dit nog €0,23. Als zzp'er mag je dit bedrag per zakelijke kilometer met je privéauto, motor of fiets als kosten aftrekken van je winst.",
+      "Bij zakelijke ritten met een privévervoermiddel mag je in beide jaren €0,25 per zakelijke kilometer van je winst aftrekken. De prijs die je met je klant afspreekt kan daarvan afwijken.",
   },
   {
     vraag: "Hoe werkt de kilometeraftrek voor zzp'ers met een privéauto?",
     antwoord:
-      "Rijd je zakelijke kilometers met je privéauto, dan mag je in 2026 €0,25 per kilometer als kosten van je winst aftrekken. Dat is een aftrekpost, geen belastingvrije omzet of directe terugbetaling. Brandstof, verzekering, tol en parkeren van die ritten mag je niet ook nog afzonderlijk aftrekken.",
+      "Rijd je zakelijke kilometers met je privéauto, dan mag je in 2026 en 2027 €0,25 per kilometer als kosten van je winst aftrekken. Dat is een aftrekpost, geen belastingvrije omzet of directe terugbetaling. Brandstof, verzekering, tol en parkeren van die ritten mag je niet ook nog afzonderlijk aftrekken.",
   },
   {
     vraag: "Geldt de vergoeding ook voor de fiets of het ov?",
     antwoord:
-      "Het bedrag van €0,25 per kilometer in 2026 geldt voor zakelijk gebruik van een privévervoermiddel, zoals een fiets of auto. Bij een zakelijke ov-reis gebruik je de aantoonbare werkelijke reiskosten.",
+      "Het bedrag van €0,25 per kilometer in 2026 en 2027 geldt voor zakelijk gebruik van een privévervoermiddel, zoals een fiets of auto. Bij een zakelijke ov-reis gebruik je de aantoonbare werkelijke reiskosten.",
   },
   {
     vraag: "Moet ik een rittenregistratie bijhouden?",
@@ -58,7 +58,7 @@ export default function Page() {
     <CalculatorLayout
       slug="kilometervergoeding-berekenen"
       h1="Kilometervergoeding berekenen"
-      intro="Bereken het bedrag van je zakelijke kilometers per rit, maand en jaar. De standaardwaarde van €0,25 is de fiscale aftrek per kilometer met privévervoer in 2026, niet je belastingteruggave. Voor een klantfactuur vul je het tarief in dat jullie hebben afgesproken."
+      intro="Bereken het bedrag van je zakelijke kilometers per rit, maand en jaar. De standaardwaarde van €0,25 is de fiscale aftrek per kilometer met privévervoer in 2026 en 2027. Je bespaart alleen belasting over die aftrek. Voor een klantfactuur vul je het tarief in dat jullie hebben afgesproken."
       tool={<KilometerCalculator />}
       uitleg={
         <div className="space-y-6 text-slate-600">
@@ -85,7 +85,7 @@ export default function Page() {
             <p className="mt-2">
               De berekening zelf is eenvoudig: aantal kilometers keer het tarief per kilometer.
               Rijd je bijvoorbeeld 45 kilometer naar een klant en terug, dan is dat bij het
-              2026-tarief van €0,25 per kilometer een bedrag van €11,25 per rit. Doe je die rit 8
+              tarief van €0,25 per kilometer een bedrag van €11,25 per rit. Doe je die rit 8
               keer per maand, dan gaat het om €90 per maand en €1.080 per jaar. Dat bedrag
               verlaagt je winst. Het belastingeffect hangt af van je situatie.
             </p>
@@ -99,14 +99,8 @@ export default function Page() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink">Het tarief in 2026: verhoogd naar €0,25</h2>
-            <p className="mt-2">
-              De maximale onbelaste kilometervergoeding is in 2026 verhoogd van €0,23 naar €0,25
-              per kilometer. De verhoging werkt terug tot 1 januari 2026, dus ook kilometers die
-              je eerder dit jaar reed, mag je tegen €0,25 rekenen. Het tarief stond in 2024 en
-              2025 op €0,23 en in 2023 op €0,21. Het geldt voor elk vervoermiddel: auto, motor,
-              scooter of fiets als privévervoermiddel voor zakelijke ritten.
-            </p>
+            <h2 className="text-xl font-bold text-ink">Hoeveel mag je aftrekken in 2026 en 2027?</h2>
+            <p className="mt-2">Voor 80 zakelijke kilometers met een privéauto trek je in beide jaren €20 van de winst af. De €0,25 per kilometer vervangt voor de winstberekening de afzonderlijke kosten van die rit. Dat geldt ook voor parkeren en tol. Zie de uitleg voor <a className="text-petrol-700 underline" href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/zakelijk-gebruik-privevervoermiddel-2026">2026</a> en <a className="text-petrol-700 underline" href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/winst_en_verliesrekening_en_balans">2027 bij de Belastingdienst</a>.</p>
           </section>
 
           <section>

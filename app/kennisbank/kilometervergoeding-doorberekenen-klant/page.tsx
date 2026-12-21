@@ -1,12 +1,14 @@
+import Ritprijs from "./Ritprijs";
 import Link from "next/link";
 import ArtikelLayout from "@/components/ArtikelLayout";
 import { artikelBySlug, artikelMetadata } from "@/lib/kennisbank";
 
 const artikel = artikelBySlug("kilometervergoeding-doorberekenen-klant")!;
 export const metadata = artikelMetadata(artikel, {
-  title: "Btw over reiskosten factureren als zzp’er met voorbeeld",
+  title: "Btw over reiskosten berekenen en factureren als zzp’er",
 });
 const toc = [
+  { id: "ritprijs", label: "Bereken je rit en kopieer de factuurregel" },
   { id: "btw", label: "Hoeveel btw reken je over reiskosten?" },
   { id: "afspraken", label: "Welke afspraken maak je vooraf?" },
   { id: "voorbeeld", label: "Voorbeeld: kilometers op je factuur" },
@@ -26,8 +28,9 @@ export default function Page() {
   return (
     <ArtikelLayout artikel={artikel} inhoudsopgave={toc} faq={faq}
       intro="Reken je 21% btw over je werk? Dan reken je ook 21% over de reiskosten die bij die dienst horen. Neem 80 kilometer voor €0,45 per kilometer. Je klant betaalt €43,56 als jullie dat tarief exclusief btw hebben afgesproken. Inclusief btw is de rekening voor diezelfde rit €36."
-      disclaimerTekst="Dit artikel beschrijft algemene uitgangspunten voor Nederlandse zzp’ers. Het factuurvoorbeeld veronderstelt één dienst met 21% btw, zonder vrijstelling of verlegging. De fiscale kilometeraftrek geldt hier voor een ondernemer met een privévervoermiddel. Bronnen geraadpleegd op 5 november 2026."
+      disclaimerTekst="Dit artikel beschrijft algemene uitgangspunten voor Nederlandse zzp’ers. Het factuurvoorbeeld veronderstelt één dienst met 21% btw, zonder vrijstelling of verlegging. De fiscale kilometeraftrek geldt hier voor een ondernemer met een privévervoermiddel. "
     >
+      <Ritprijs />
       <section id="btw" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Hoeveel btw reken je over reiskosten?</h2>
         <p className="mt-2">De Belastingdienst rekent reiskosten mee in de totale vergoeding voor een dienst. Bij de gewone situatie uit het voorbeeld vallen de kilometers daarom onder hetzelfde btw-tarief als het werk. Dat verandert niet doordat je ze op een eigen factuurregel zet.</p>
@@ -42,7 +45,7 @@ export default function Page() {
           </tbody>
         </table>
         <p className="mt-3">Bij een prijs inclusief btw haal je de btw uit het totaal. Reken €36 × 21 ÷ 121 = €6,25 na afronding. Voeg je toch €7,56 toe, dan vraag je je klant meer dan afgesproken.</p>
-        <p className="mt-2">Wil je dit voor jouw rit weten? Vul je retourafstand en het afgesproken tarief in bij de <Link href="/kilometervergoeding-berekenen" className={link}>kilometercalculator</Link>. Reken het bedrag per rit om met de <Link href="/btw-berekenen" className={link}>btwcalculator</Link>.</p>
+        <p className="mt-2">Meerdere ritten per maand? Gebruik de <Link href="/kilometervergoeding-berekenen" className={link}>kilometercalculator</Link>. Reken het bedrag per rit om met de <Link href="/btw-berekenen" className={link}>btwcalculator</Link>.</p>
         <p className="mt-2">KVK noemt ook vrijstellingen, de kleineondernemersregeling en verlegging als situaties waarbij de btw-behandeling anders kan zijn. Kopieer het voorbeeld dan niet automatisch. Een doorlopende post is bovendien een apart begrip: een uitgave wordt dat niet alleen doordat je haar zonder opslag aan je klant doorberekent.</p>
       </section>
 
@@ -79,7 +82,7 @@ export default function Page() {
 
       <section id="aftrek" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Het factuurtarief en de fiscale aftrek zijn twee verschillende bedragen</h2>
-        <p className="mt-2">Voor zakelijke ritten met een privévervoermiddel noemt de Belastingdienst in 2026 €0,25 aftrek per kilometer. Bij de 80 zakelijke kilometers uit het voorbeeld is de aftrek €20. De klantfactuur bevat €36 reiskosten exclusief btw. Je gebruikt dus jullie afspraak voor de factuur en de fiscale regel voor de aftrek.</p>
+        <p className="mt-2">Voor zakelijke ritten met een privévervoermiddel noemt de Belastingdienst in 2026 en 2027 €0,25 aftrek per kilometer. Bij de 80 zakelijke kilometers uit het voorbeeld is de aftrek €20. De klantfactuur bevat €36 reiskosten exclusief btw. Je gebruikt dus jullie afspraak voor de factuur en de fiscale regel voor de aftrek.</p>
         <p className="mt-2">Die €20 is een verlaging van de winst, geen terugbetaling van €20 belasting. Het uiteindelijke belastingeffect hangt af van je totale situatie. Ook is het verschil tussen de €36 op je factuur en de €20 aftrek niet automatisch je werkelijke economische winst op de reis.</p>
         <p className="mt-2">Brandstof, verzekering, tol en parkeren mag je voor deze privévoertuigritten niet nog eens afzonderlijk van de winst aftrekken: volgens de Belastingdienst zijn die verwerkt in het kilometerbedrag. De regels voor een auto van de zaak vallen buiten dit voorbeeld.</p>
       </section>

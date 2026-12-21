@@ -1,4 +1,6 @@
 "use client";
+import JaarKeuze from "@/components/JaarKeuze";
+import type { Jaar } from "@/lib/calc/jaar";
 import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
@@ -9,6 +11,7 @@ import { parseNumber, formatEUR, formatPct } from "@/lib/format";
 import { berekenUurtarief } from "@/lib/calc/uurtarief";
 
 export default function UurtariefCalculator() {
+  const [jaar, kies] = useState<Jaar>(2027);
   const tel = useRekenteller("uurtarief");
   const [netto, setNetto] = useState("");
   const [kosten, setKosten] = useState("");
@@ -42,6 +45,7 @@ export default function UurtariefCalculator() {
         gewenstNettoPerMaand: nettoN!,
         kostenPerMaand: kostenN,
         declarabeleUrenPerMaand: urenN!,
+        belastingjaar: jaar,
         urencriterium,
         startersaftrek: starter,
         vrijeWekenPerJaar: vrijeWekenN!,
@@ -59,11 +63,12 @@ export default function UurtariefCalculator() {
 
   const ok = resultaat && !("fout" in resultaat) ? resultaat : null;
   const copyText = ok
-    ? `Uurtarief excl. btw: ${formatEUR(ok.uurtariefExcl)}\nUurtarief incl. 21% btw: ${formatEUR(ok.uurtariefIncl21)}\nOmzetdoel per maand: ${formatEUR(ok.omzetDoelPerMaand)}\nOmzetdoel per jaar: ${formatEUR(ok.omzetDoelPerJaar)}\nGeschatte belasting en Zvw per jaar (2026): ${formatEUR(ok.geschatteHeffingPerJaar)}`
+    ? `Uurtarief excl. btw: ${formatEUR(ok.uurtariefExcl)}\nUurtarief incl. 21% btw: ${formatEUR(ok.uurtariefIncl21)}\nOmzetdoel per maand: ${formatEUR(ok.omzetDoelPerMaand)}\nOmzetdoel per jaar: ${formatEUR(ok.omzetDoelPerJaar)}\nGeschatte belasting en Zvw per jaar (${jaar}): ${formatEUR(ok.geschatteHeffingPerJaar)}`
     : "";
 
   return (
-    <div>
+    <div onChange={() => { setResultaat(null); setErrors({}); }}>
+      <JaarKeuze jaar={jaar} kies={j => { kies(j); setResultaat(null); setErrors({}); }} />
       <div className="grid gap-4 sm:grid-cols-2">
         <InputField id="netto" label="Gewenst netto inkomen per maand" value={netto} onChange={setNetto} placeholder="Bijv. 3500" suffix="€" error={errors.netto} />
         <InputField id="kosten" label="Zakelijke kosten per maand" value={kosten} onChange={setKosten} placeholder="Bijv. 500" suffix="€" error={errors.kosten} />
@@ -89,7 +94,7 @@ export default function UurtariefCalculator() {
           <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
             <input
               type="checkbox"
-              checked={starter}
+              checked={starter && urencriterium}
               onChange={(e) => setStarter(e.target.checked)}
               disabled={!urencriterium}
               className="h-4 w-4 rounded border-slate-300 text-petrol-700 focus:ring-petrol-600 disabled:opacity-40"
@@ -119,7 +124,7 @@ export default function UurtariefCalculator() {
             <ResultCard label="Geschatte belasting + Zvw per jaar" value={formatEUR(ok.geschatteHeffingPerJaar)} sub={`Effectieve druk ${formatPct(ok.effectieveDruk * 100)} van je winst (tarieven 2026)`} />
           </div>
           <p className="mt-3 text-sm text-slate-600">
-            De belasting is berekend met de tarieven en kortingen van 2026 en gaat ervan uit dat dit je enige
+            De belasting is berekend met de tarieven en kortingen van {jaar} en gaat ervan uit dat dit je enige
             inkomen is. Het blijft een indicatie, geen financieel advies. Rond je tarief af naar een bedrag dat
             past bij je markt en ervaring.
           </p>

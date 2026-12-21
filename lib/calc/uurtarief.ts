@@ -1,6 +1,7 @@
-import { berekenHeffing2026 } from "./belasting2026";
+import { berekenHeffing, type Jaar } from "./jaar";
 
 export interface UurtariefInput {
+  belastingjaar?: Jaar;
   gewenstNettoPerMaand: number;
   kostenPerMaand: number;
   declarabeleUrenPerMaand: number;
@@ -22,7 +23,7 @@ export interface UurtariefResultaat {
 
 /**
  * Redenering:
- * Netto per jaar = winst - heffing 2026 (IB + Zvw, met zelfstandigenaftrek,
+ * Netto per jaar = winst - heffing in het gekozen jaar (IB + Zvw, met zelfstandigenaftrek,
  * mkb-winstvrijstelling en heffingskortingen). De heffing hangt niet-lineair
  * van de winst af, dus we zoeken de benodigde winst met binair zoeken:
  * netto(winst) stijgt monotoon met de winst, waardoor er precies een oplossing is.
@@ -50,12 +51,12 @@ export function berekenUurtarief(input: UurtariefInput): UurtariefResultaat | { 
   let hoog = Math.max(nettoDoelJaar * 3, 10_000);
   for (let i = 0; i < 60; i++) {
     const midden = (laag + hoog) / 2;
-    const netto = midden - berekenHeffing2026(midden, opties).totaleHeffing;
+    const netto = midden - berekenHeffing(midden, opties, input.belastingjaar).totaleHeffing;
     if (netto < nettoDoelJaar) laag = midden;
     else hoog = midden;
   }
   const winstNodigJaar = hoog;
-  const heffing = berekenHeffing2026(winstNodigJaar, opties);
+  const heffing = berekenHeffing(winstNodigJaar, opties, input.belastingjaar);
 
   const kostenJaar = input.kostenPerMaand * 12;
   const omzetDoelPerJaar = (winstNodigJaar + kostenJaar) * (1 + buffer);
@@ -72,14 +73,3 @@ export function berekenUurtarief(input: UurtariefInput): UurtariefResultaat | { 
     effectieveDruk: heffing.effectieveDruk,
   };
 }
-
-// Controle met testgetallen:
-//
-// 1) Netto 3.500 p/m (42.000 p/j), kosten 500 p/m, 100 uur p/m, urencriterium,
-//    0 vrije weken, 0 buffer. Handmatig: bij winst 54.000 is netto 42.875,83
-//    (zie belasting2026.ts), dus de gezochte winst ligt iets onder 54.000.
-//    De test in scripts/test.ts controleert de consistentie: de gevonden winst
-//    teruggerekend door berekenHeffing2026 levert netto = 42.000 (binnen 1 euro).
-//
-// 2) Zelfde invoer met 26 vrije weken: effectieve uren halveren (100 -> 50),
-//    dus het uurtarief verdubbelt exact; het omzetdoel blijft gelijk.

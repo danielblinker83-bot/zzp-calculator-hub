@@ -43,6 +43,7 @@ export default function Page() {
         <h2 className="text-xl font-bold text-ink">Bereken je geïndexeerde uurtarief</h2>
         <p className="mt-2">Pak de twee afgesproken meetmomenten erbij. Gebruik dezelfde indexreeks en hetzelfde basisjaar. De cijfers in het voorbeeld zijn fictief.</p>
         <IndexCalculator />
+        <p className="mt-3"><strong>Een hoger tarief kan toch minder omzet opleveren.</strong> Bij 60 uur voor €80 factureer je €4.800. Werk je straks 58 uur voor €82,40, dan factureer je €4.779,20. Dat scheelt €20,80. Onder je nieuwe tarief kun je direct je eigen uren vergelijken.</p>
       </section>
       <section id="afspraak" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Welke index en periode staan in je afspraak?</h2>

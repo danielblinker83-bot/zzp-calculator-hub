@@ -1,5 +1,6 @@
 "use client";
 
+import { useRekenteller } from "@/components/useRekenteller";
 import { useState } from "react";
 import InputField from "@/components/InputField";
 import SelectField from "@/components/SelectField";
@@ -18,6 +19,7 @@ export default function HerinneringGenerator() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [output, setOutput] = useState<{ onderwerp: string; tekst: string } | null>(null);
 
+  const tel = useRekenteller("herinnering");
   function genereer() {
     const e: Record<string, string> = {};
     const bedragN = parseNumber(bedrag);
@@ -29,6 +31,7 @@ export default function HerinneringGenerator() {
     setErrors(e);
     if (Object.keys(e).length > 0) { setOutput(null); return; }
 
+    tel();
     setOutput(
       maakBetalingsherinnering({
         klantnaam: klant.trim(),

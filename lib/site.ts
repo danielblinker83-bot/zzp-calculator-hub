@@ -2,7 +2,7 @@ export const SITE = {
   name: "BerekenZZP.nl",
   url: "https://www.berekenzzp.nl",
   description:
-    "Gratis rekentools voor zzp'ers: btw, uurtarief, netto inkomen en belasting berekenen met de echte tarieven van 2026.",
+    "Gratis rekentools voor zzp'ers: btw, uurtarief, netto inkomen en belasting berekenen met de tarieven van 2026 en 2027.",
   email: "info@berekenzzp.nl",
 };
 
@@ -15,12 +15,12 @@ export type Tool = {
 
 export const TOOLS: Tool[] = [
   { slug: "btw-berekenen", title: "Btw berekenen", short: "Reken snel 21%, 9% of 0% btw uit, van en naar inclusief.", category: "Berekenen" },
-  { slug: "uurtarief-berekenen", title: "Uurtarief berekenen", short: "Bepaal je minimale uurtarief met de echte belastingtarieven van 2026.", category: "Berekenen" },
-  { slug: "zzp-netto-inkomen-berekenen", title: "Netto inkomen berekenen", short: "Van bruto naar netto: zie wat je overhoudt met de tarieven van 2026.", category: "Berekenen" },
+  { slug: "uurtarief-berekenen", title: "Uurtarief berekenen", short: "Bepaal je minimale uurtarief met de cijfers voor 2026 of 2027.", category: "Berekenen" },
+  { slug: "zzp-netto-inkomen-berekenen", title: "Netto inkomen berekenen", short: "Van bruto naar netto: zie wat je overhoudt met de tarieven van 2026 of 2027.", category: "Berekenen" },
   { slug: "loondienst-naar-zzp", title: "Loondienst naar zzp", short: "Welk uurtarief en welke winst evenaren je huidige salaris?", category: "Berekenen" },
-  { slug: "belasting-reserveren-zzp", title: "Belasting reserveren", short: "Schat je heffing voor 2026 en wat je per maand apart zet.", category: "Berekenen" },
-  { slug: "box-3-berekenen-zzp", title: "Box 3 berekenen", short: "Maak een indicatie voor privévermogen met de voorlopige uitgangspunten van 2026.", category: "Berekenen" },
-  { slug: "kilometervergoeding-berekenen", title: "Kilometervergoeding", short: "Bereken je vergoeding met het 2026-tarief van € 0,25 per kilometer.", category: "Berekenen" },
+  { slug: "belasting-reserveren-zzp", title: "Belasting reserveren", short: "Schat je heffing voor 2026 of 2027 en wat je per maand apart zet.", category: "Berekenen" },
+  { slug: "box-3-berekenen-zzp", title: "Box 3 berekenen", short: "Maak een indicatie voor privévermogen met de voorlopige uitgangspunten van 2026 of 2027.", category: "Berekenen" },
+  { slug: "kilometervergoeding-berekenen", title: "Kilometervergoeding", short: "Bereken je vergoeding met een tarief van € 0,25 per kilometer.", category: "Berekenen" },
   { slug: "marge-berekenen", title: "Marge berekenen", short: "Bereken je winst, marge en opslag op inkoop en verkoop.", category: "Berekenen" },
   { slug: "offerte-calculator", title: "Offerte calculator", short: "Reken uren, materiaal en btw om naar een duidelijke offerte.", category: "Berekenen" },
   { slug: "betalingsherinnering-maken", title: "Betalingsherinnering maken", short: "Genereer een nette Nederlandse betalingsherinnering.", category: "Genereren" },

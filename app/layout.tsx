@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { publisher } from "@/lib/adsense";
+import Bezoek from "@/components/Bezoek";
+import sitemap from "./sitemap";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  ...(publisher ? { other: { "google-adsense-account": "ca-" + publisher } } : {}),
   metadataBase: new URL(SITE.url),
   title: {
     default: "Gratis zzp calculators | BerekenZZP.nl",
@@ -52,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="hoofdinhoud" tabIndex={-1} className="flex-1 scroll-mt-20">{children}</main>
         <Footer />
+        <Bezoek paden={sitemap().map(item => new URL(item.url).pathname)} />
       </body>
     </html>
   );

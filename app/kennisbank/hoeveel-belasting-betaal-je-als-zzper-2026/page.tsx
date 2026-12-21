@@ -1,3 +1,4 @@
+import { berekenHeffing2026 } from "@/lib/calc/belasting2026";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArtikelLayout, { TocItem } from "@/components/ArtikelLayout";
@@ -22,22 +23,22 @@ const faq = [
   {
     vraag: "Hoeveel procent belasting betaal je als zzp'er?",
     antwoord:
-      "Niet het schijftarief, maar een veel lager effectief percentage. Door de zelfstandigenaftrek, de mkb-winstvrijstelling en de heffingskortingen betaal je in 2026 bij €30.000 winst effectief zo'n 7%, bij €60.000 ongeveer 23% en bij €100.000 rond de 33%. Je werkelijke druk hangt af van je winst en je persoonlijke situatie.",
+      "Bij €60.000 winst komt onze schatting voor 2026 uit op €14.586 aan inkomstenbelasting en Zvw samen. Dat is 24,3%. We gaan uit van recht op zelfstandigenaftrek, zonder startersaftrek of andere inkomsten.",
   },
   {
     vraag: "Betaal je als zzp'er inkomstenbelasting of vennootschapsbelasting?",
     antwoord:
-      "Als eenmanszaak of zzp'er betaal je inkomstenbelasting in box 1 over je winst uit onderneming. Vennootschapsbelasting geldt alleen voor een bv. Zolang je onderneming een eenmanszaak is, loopt alles via je aangifte inkomstenbelasting.",
+      "Bij een eenmanszaak betaal je inkomstenbelasting over je belastbaar inkomen. Een bv is zelf belastingplichtig voor de vennootschapsbelasting. De berekening op deze pagina geldt voor ondernemers in de inkomstenbelasting.",
   },
   {
     vraag: "Tot welk bedrag betaal je als zzp'er geen belasting?",
     antwoord:
-      "Een harde grens is er niet, maar door de aftrekposten en heffingskortingen betaal je bij een lage winst weinig inkomstenbelasting. Bij ongeveer €25.000 winst kom je in 2026 op zo'n €580 inkomstenbelasting uit; de Zvw-bijdrage van 4,85% betaal je wel altijd over je belastbare winst.",
+      "Bij €25.000 winst komt de inkomstenbelasting in ons voorbeeld na heffingskortingen uit op nul. Je betaalt nog wel circa €1.008 inkomensafhankelijke bijdrage Zvw. Andere inkomsten kunnen de uitkomst flink veranderen.",
   },
   {
     vraag: "Wat is de zelfstandigenaftrek in 2026?",
     antwoord:
-      "€1.200, mits je aan het urencriterium van 1.225 uur per jaar voldoet. Dat is fors lager dan de €2.470 in 2025, en de aftrek daalt in 2027 verder naar €900. Startende ondernemers kunnen daar de startersaftrek van €2.123 bovenop krijgen, maximaal drie keer in de eerste vijf jaar.",
+      "Ben je ondernemer voor de inkomstenbelasting, ben je aan het begin van het jaar onder de AOW-leeftijd en voldoe je aan het urencriterium? De zelfstandigenaftrek bedraagt in 2026 maximaal €1.200. Bij recht op de gewone startersaftrek komt daar in 2026 €2.123 bij. In 2027 zijn die bedragen €900 en €10.",
   },
 ];
 
@@ -85,8 +86,8 @@ export default function Page() {
             </thead>
             <tbody>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4">Schijf 1 (t/m €38.883)</td><td className="py-2">35,75%</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4">Schijf 2 (€38.883 – €78.426)</td><td className="py-2">37,56%</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4">Schijf 3 (vanaf €78.426)</td><td className="py-2">49,50%</td></tr>
+              <tr className="border-b border-slate-100"><td className="py-2 pr-4">Schijf 2 (€38.884 – €78.426)</td><td className="py-2">37,56%</td></tr>
+              <tr className="border-b border-slate-100"><td className="py-2 pr-4">Schijf 3 (vanaf €78.427)</td><td className="py-2">49,50%</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4">Zelfstandigenaftrek</td><td className="py-2">€1.200</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4">Startersaftrek</td><td className="py-2">€2.123</td></tr>
               <tr className="border-b border-slate-100"><td className="py-2 pr-4">Mkb-winstvrijstelling</td><td className="py-2">12,7%</td></tr>
@@ -116,53 +117,39 @@ export default function Page() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4">€25.000</td><td className="py-2 pr-4">€1.592</td><td className="py-2 pr-4">€23.408</td><td className="py-2">6,4%</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4">€40.000</td><td className="py-2 pr-4">€5.445</td><td className="py-2 pr-4">€34.555</td><td className="py-2">13,6%</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4">€60.000</td><td className="py-2 pr-4">€14.022</td><td className="py-2 pr-4">€45.978</td><td className="py-2">23,4%</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-2 pr-4">€80.000</td><td className="py-2 pr-4">€23.680</td><td className="py-2 pr-4">€56.320</td><td className="py-2">29,6%</td></tr>
-              <tr><td className="py-2 pr-4">€100.000</td><td className="py-2 pr-4">€33.440</td><td className="py-2 pr-4">€66.560</td><td className="py-2">33,4%</td></tr>
+              {[25000, 40000, 60000, 80000, 100000].map(winst => {
+                const h = berekenHeffing2026(winst, { urencriterium: true });
+                return <tr key={winst} className="border-b border-slate-100">
+                  {[winst, h.totaleHeffing, h.nettoPerJaar].map((n, i) => <td key={i} className="py-2 pr-4">€{Math.round(n).toLocaleString("nl-NL")}</td>)}
+                  <td className="py-2">{(100 * h.effectieveDruk).toFixed(1).replace(".", ",")}%</td>
+                </tr>;
+              })}
             </tbody>
           </table>
         </div>
         <p className="mt-2">
-          De druk loopt op met je winst, omdat de heffingskortingen bij een hoger inkomen worden
-          afgebouwd en een groter deel in de tweede schijf valt. Toch blijf je ook bij €100.000
-          winst ruim onder het schijftarief, dankzij de aftrekposten.
+          Bij een hogere winst kunnen kortingen afnemen. Boven €78.426 kan bovendien het tariefvoordeel van de zelfstandigenaftrek en de mkb-winstvrijstelling beperkt worden tot 37,56%. Dit zit in het voorbeeld verwerkt.
         </p>
       </section>
 
       <section id="waarom-lager" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Waarom je effectieve druk lager is dan de schijf</h2>
         <p className="mt-2">
-          Neem een winst van €60.000. Na de zelfstandigenaftrek van €1.200 en de mkb-winstvrijstelling
-          van 12,7% blijft er een belastbare winst over van ongeveer €51.332. Daarover betaal je
-          €11.532 inkomstenbelasting nadat de algemene heffingskorting en de arbeidskorting eraf zijn,
-          plus €2.490 bijdrage Zvw. Samen €14.022, oftewel 23,4% van je winst. Het toptarief dat je
-          aan die winst raakt is 37,56%, maar door de aftrekposten en kortingen betaal je effectief
-          dus veel minder.
+          Bij €60.000 winst trek je in dit voorbeeld €1.200 zelfstandigenaftrek af. De mkb-winstvrijstelling is dan 12,7% van €58.800. Zo kom je op €51.332,40 belastbare winst. Voor de <a className="text-petrol-700 underline" href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/inkomen_uit_werk">arbeidskorting</a> telt juist de oorspronkelijke €60.000. Na heffingskortingen resteert circa €12.096 inkomstenbelasting. Tel daar €2.490 Zvw bij op en je komt op €14.586, ofwel 24,3% van de winst.
         </p>
       </section>
 
       <section id="veranderingen" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Wat er in 2026 is veranderd</h2>
         <p className="mt-2">
-          De grootste verandering is de zelfstandigenaftrek. Die daalde van €2.470 in 2025 naar
-          €1.200 in 2026, en zakt in 2027 verder naar €900. Bij gelijke winst betaal je dit jaar dus
-          iets meer belasting dan vorig jaar. Daar staat tegenover dat de bijdrage Zvw daalde van
-          5,26% naar 4,85% en dat de heffingskortingen licht stegen met de inflatie. Het tarief in
-          de eerste schijf ging minimaal omlaag naar 35,75%, dat in de tweede schijf iets omhoog naar
-          37,56%. Per saldo houdt een gemiddelde zzp'er netto enkele tientjes per maand minder over
-          dan in 2025.
+          De zelfstandigenaftrek ging van €2.470 in 2025 naar €1.200 in 2026. De eigen bijdrage Zvw daalde van 5,26% naar 4,85%. Het effect hangt af van je winst. Maak je al een begroting voor volgend jaar? Kies dan 2027 bij <Link className="text-petrol-700 underline" href="/belasting-reserveren-zzp#begroting-2027">belasting reserveren</Link>.
         </p>
       </section>
 
       <section id="reserveren" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Reserveer op tijd, want de aanslag komt laat</h2>
         <p className="mt-2">
-          Je betaalt de inkomstenbelasting pas na je aangifte, vaak ruim een jaar nadat je het geld
-          hebt verdiend. Zet daarom bij elke betaalde factuur direct een deel opzij op een aparte
-          rekening. Het exacte percentage hangt af van je winst: bij €30.000 winst is 7% genoeg, bij
-          €80.000 heb je bijna 30% nodig. Reken je eigen situatie na met de{" "}
+          Houd je belastingreserve apart van het geld dat je kunt uitgeven. Betaal je al via een voorlopige aanslag? Trek voor hetzelfde jaar de betaalde bedragen af van je schatting. Controleer je reserve bij een nieuwe opdracht of een daling van je winst met de{" "}
           <Link href="/belasting-reserveren-zzp" className="font-medium text-petrol-700 underline">
             belasting reserveren
           </Link>{" "}

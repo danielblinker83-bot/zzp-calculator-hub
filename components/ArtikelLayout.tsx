@@ -44,7 +44,7 @@ export default function ArtikelLayout({
     ...(artikel.afbeelding ? { image: `${SITE.url}${artikel.afbeelding}` } : {}),
     author: artikel.redactie
       ? { "@id": `${SITE.url}/#organization` }
-      : { "@type": "Person", name: "Daniel Blinker", url: `${SITE.url}/over-ons` },
+      : { "@type": "Person", "@id": SITE.url + "/over-ons#daniel", name: "Daniel Blinker", url: `${SITE.url}/over-ons` },
     publisher: { "@id": `${SITE.url}/#organization` },
   };
 
@@ -77,7 +77,7 @@ export default function ArtikelLayout({
 
         <h1 className="mt-6 text-3xl font-extrabold sm:text-4xl">{artikel.title}</h1>
         <p className="mt-3 text-sm text-slate-500">
-          {artikel.redactie ? "Redactie BerekenZZP.nl" : "Door Daniel Blinker, zelf zzp’er"} · {datumNL(artikel.datum)} · {artikel.leestijd} min lezen
+          {artikel.redactie ? <Link className="underline" href="/over-ons#werkwijze">Redactie BerekenZZP.nl</Link> : <Link className="underline" href="/over-ons#daniel">Door Daniel Blinker, ondernemer</Link>} · {datumNL(artikel.datum)} · {artikel.leestijd} min lezen
           {artikel.bijgewerkt && <> · Bijgewerkt op {datumNL(artikel.bijgewerkt)}</>}
         </p>
         <p className="mt-4 text-lg text-slate-600">{intro}</p>
