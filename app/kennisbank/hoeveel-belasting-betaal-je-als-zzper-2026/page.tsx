@@ -45,11 +45,12 @@ export default function Page() {
   return (
     <ArtikelLayout
       artikel={artikel}
-      intro="Als zzp'er betaal je geen loonbelasting, maar inkomstenbelasting over je winst. Hoeveel dat precies is, valt bijna altijd mee dankzij drie voordelen die een werknemer niet heeft. Dit artikel legt uit hoe de berekening werkt in 2026, met rekenvoorbeelden per winstniveau."
+      intro="Je betaalt als zelfstandig ondernemer inkomstenbelasting over je belastbare inkomen. Hoeveel je overhoudt, hangt onder meer af van je kosten, aftrekposten en heffingskortingen. Hieronder zie je per winstniveau hoe de schatting voor 2026 tot stand komt."
       inhoudsopgave={toc}
       faq={faq}
       disclaimerTekst="Dit artikel gebruikt de tarieven en heffingskortingen van 2026 en gaat uit van winst uit onderneming als enig inkomen, zonder fiscale partner of aanvullende aftrekposten. De genoemde bedragen zijn onderbouwde indicaties, geen belastingaangifte of financieel advies."
     >
+      <p>Maak je alvast een begroting voor volgend jaar? Bekijk <Link className="font-medium text-petrol-700 underline" href="/belasting-reserveren-zzp#begroting-2027">wat er verandert voor je belastingreserve in 2027</Link>.</p>
       <section id="route" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">De route van winst naar belasting</h2>
         <p className="mt-2">

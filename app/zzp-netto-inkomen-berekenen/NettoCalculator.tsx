@@ -1,4 +1,5 @@
 "use client";
+import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
 import InputField from "@/components/InputField";
@@ -8,6 +9,7 @@ import { parseNumber, formatEUR, formatPct } from "@/lib/format";
 import { berekenNetto, NettoResultaat } from "@/lib/calc/netto";
 
 export default function NettoCalculator() {
+  const tel = useRekenteller("netto");
   const [omzet, setOmzet] = useState("");
   const [kosten, setKosten] = useState("");
   const [urencriterium, setUrencriterium] = useState(true);
@@ -42,6 +44,7 @@ export default function NettoCalculator() {
         bufferPct: bufferN!,
       })
     );
+    tel();
   }
 
   function reset() {

@@ -9,7 +9,7 @@ import AdPlaceholderTop from "@/components/AdPlaceholderTop";
 import DisclaimerBox from "@/components/DisclaimerBox";
 
 export const metadata: Metadata = {
-  title: "Gratis zzp calculators 2026 | BerekenZZP.nl",
+  title: "Gratis zzp calculators voor btw, uurtarief en netto inkomen",
   description:
     "Gratis rekentools voor zzp'ers met de echte tarieven van 2026: btw, uurtarief, bruto-netto, belastingreserve, kilometervergoeding en offertes. Zonder account.",
   alternates: { canonical: "/" },
@@ -56,12 +56,15 @@ export default function HomePage() {
             Gratis zzp calculators voor btw, uurtarief en netto inkomen
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-slate-600">
-            Snel een praktisch cijfer nodig? Bereken btw, je uurtarief, je netto inkomen of hoeveel belasting je apart zet. De belasting-tools rekenen met de echte tarieven en heffingskortingen van 2026, niet met een vuistregel.
+            Wat houd je over van een opdracht? Bereken je uurtarief, btw, marge of netto inkomen. De belastingcalculators gebruiken de cijfers van 2026.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/btw-berekenen" className="btn-primary">Btw berekenen</Link>
             <Link href="/uurtarief-berekenen" className="btn-secondary">Uurtarief berekenen</Link>
             <Link href="/kennisbank" className="btn-secondary">Blogs & tips lezen</Link>
+          </div>
+          <div className="mt-5 max-w-2xl text-sm text-slate-700">
+            <strong>Je planning voor 2027</strong> · <Link className="font-medium text-petrol-700 underline" href="/kennisbank/uurtarief-indexeren#calculator">Indexeer je uurtarief</Link> of <Link className="font-medium text-petrol-700 underline" href="/belasting-reserveren-zzp#begroting-2027">controleer je belastingreserve</Link>.
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import IndexCalculator from "./IndexCalculator";
 import Link from "next/link";
 import ArtikelLayout from "@/components/ArtikelLayout";
 import { artikelBySlug, artikelMetadata } from "@/lib/kennisbank";
@@ -6,8 +7,9 @@ const artikel = artikelBySlug("uurtarief-indexeren")!;
 export const metadata = artikelMetadata(artikel);
 
 const inhoudsopgave = [
+  { id: "calculator", label: "Bereken je nieuwe uurtarief" },
   { id: "afspraak", label: "Controleer de prijsafspraak" },
-  { id: "formule", label: "Bereken het nieuwe uurtarief" },
+  { id: "formule", label: "Controleer de formule" },
   { id: "omzet", label: "Reken het effect op je omzet door" },
   { id: "melden", label: "Geef je klant de nieuwe prijs door" },
 ];
@@ -35,11 +37,18 @@ export default function Page() {
       artikel={artikel}
       inhoudsopgave={inhoudsopgave}
       faq={faq}
-      intro="Vermenigvuldig je huidige uurtarief met het nieuwe indexcijfer gedeeld door het oude. Gebruik de index en meetperiodes die jullie hebben afgesproken. Bij €80 per uur en een index die stijgt van 105 naar 108,15 wordt het nieuwe tarief €82,40."
+      intro="Je rekent €80 per uur. De index in je contract stijgt van 105 naar 108,15. Wat zet je straks op je factuur? €82,40 per uur, exclusief btw. Vul hieronder je eigen tarief en twee indexcijfers in. Daarna kun je meteen een mail voor je klant maken."
     >
+      <section id="calculator" className="scroll-mt-20">
+        <h2 className="text-xl font-bold text-ink">Bereken je geïndexeerde uurtarief</h2>
+        <p className="mt-2">Pak de twee afgesproken meetmomenten erbij. Gebruik dezelfde indexreeks en hetzelfde basisjaar. De cijfers in het voorbeeld zijn fictief.</p>
+        <IndexCalculator />
+      </section>
       <section id="afspraak" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-ink">Welke index en periode staan in je afspraak?</h2>
         <p className="mt-2">Lees vóór het rekenen welke CBS-reeks jullie gebruiken, welke maanden of jaren je vergelijkt en wanneer het nieuwe tarief ingaat. Gebruik bij deze berekening twee cijfers uit dezelfde reeks en met hetzelfde basisjaar. In de afspraak kan ook staan of je voorlopige of definitieve cijfers gebruikt en welke afronding of grens geldt.</p>
+        <h3 className="mt-4 font-bold text-ink">Welk CBS-cijfer gebruik je voor een tarief in 2027?</h3>
+        <p className="mt-2">Staat in je contract dat je voor januari 2027 de consumentenprijsindex (CPI) van oktober 2026 vergelijkt met oktober 2025? Zoek dan beide maanden op in de <a className={link} href="https://www.cbs.nl/nl-nl/cijfers/detail/86141ned">CPI-reeks met basisjaar 2025 = 100</a>. Het CBS adviseert die reeks voor meetperiodes die eindigen in januari 2026 of later. De ingangsdatum alleen vertelt je dus nog niet welke maanden je nodig hebt.</p>
         <p className="mt-2">Is er nog geen indexering afgesproken? Bespreek een nieuwe prijs met je opdrachtgever en leg vast wanneer die ingaat en op welke opdrachten die van toepassing is.</p>
       </section>
       <section id="formule" className="scroll-mt-20">

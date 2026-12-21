@@ -1,3 +1,5 @@
+import { indexeer, leesGetal, minimumPrijs } from "../lib/calc/prijzen";
+import { maakTeller } from "../lib/rekenteller";
 import { berekenBtw } from "../lib/calc/btw";
 import { calculateBox3 } from "../lib/calc/box3";
 import { berekenHeffing2026, berekenNettoLoondienst } from "../lib/calc/belasting2026";
@@ -140,6 +142,36 @@ const t10=box3Test({savings:100000,eligibleTaxDebt:12000});
 check("box3 T10", t10.netAssets===88000 && t10.deemedReturn===1126.4 && t10.taxableBase===28643 && round2(t10.taxableReturn)===366.63 && round2(t10.tax)===131.99);
 const t11=box3Test({savings:5000,eligibleTaxDebt:12000});
 check("box3 T11", t11.savingsAfterEligibleTaxDebt===0 && t11.netAssets===0 && t11.deemedReturn===0 && t11.taxableBase===0 && t11.tax===0);
+
+// Indexatie, omgekeerde marge en meetmomenten
+check("invoer komma en punt", leesGetal("80,50") === 8050 && leesGetal(" 80.5 ") === 8050);
+check("invoer decimale index", leesGetal("108,15001", 5) === 10815001);
+check("ongeldige prijs afwijzen", ["", "-1", "3,555", "1.200,50", "1e2", "0x45", "∞", "x"].every(v => leesGetal(v) === null));
+const voorbeeld = indexeer(8000, 10500, 10815);
+check("indexatie €80 naar €82,40", voorbeeld?.tarief === 82.4 && voorbeeld.verschil === 2.4 && voorbeeld.wijziging === 3);
+check("indexatie gelijk", indexeer(8750, 105, 105)?.verschil === 0);
+check("indexatie omlaag", indexeer(8000, 100, 95)?.verschil === -4);
+check("indexatie halve cent", indexeer(100, 1000, 1005)?.tarief === 1.01);
+check("indexatie ongeldige invoer", !indexeer(8000, 0, 105) && !indexeer(-1, 1, 2) && !indexeer(100, 1, NaN));
+const mailIndex = maakPrijsverhogingMail({bedrijfsnaam: "Voorbeeld", huidigePrijs: 80, nieuwePrijs: 82.4, ingangsdatum: "1 januari 2027", toon: "professioneel", indexatie: true});
+check("indexmail met beide tarieven", ["80,00", "82,40", "1 januari 2027", "exclusief btw"].every(v => mailIndex.tekst.includes(v)));
+check("minimum 40% bij €60", minimumPrijs(6000, 4000) === 100);
+check("minimum met extra kosten 30%", minimumPrijs(6500, 3000) === 92.86);
+check("afgerond naar boven", minimumPrijs(6000, 3000) === 85.72);
+check("minimum nul procent", minimumPrijs(1200, 0) === 12);
+check("minimum ongeldig", [10000, 10001, -1, NaN].every(m => minimumPrijs(6000, m) === null) && !minimumPrijs(0, 3000));
+let grensKlopt = true;
+for (let kosten = 1; kosten < 15000; kosten += 211) {
+  for (let marge = 0; marge < 10000; marge += 53) {
+    const prijs = Math.round(minimumPrijs(kosten, marge)! * 100);
+    if (prijs * (10000 - marge) < kosten * 10000 || (prijs - 1) * (10000 - marge) >= kosten * 10000) grensKlopt = false;
+  }
+}
+check("minimum dekt marge, één cent minder niet", grensKlopt);
+const paden: string[] = [];
+const meet = maakTeller("marge", p => paden.push(p));
+meet("open"); meet("open"); meet("uitkomst"); meet("uitkomst");
+check("één telling per stap zonder gebruikersinvoer", paden.join(",") === "/api/rekenteller/marge/open,/api/rekenteller/marge/uitkomst");
 
 console.log(fails === 0 ? "\nALLE TESTS GESLAAGD" : `\n${fails} TESTS GEFAALD`);
 process.exit(fails === 0 ? 0 : 1);

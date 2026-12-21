@@ -1,4 +1,5 @@
 "use client";
+import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
 import InputField from "@/components/InputField";
@@ -8,6 +9,7 @@ import { parseNumber, formatEUR } from "@/lib/format";
 import { berekenLoondienstZzp, LoondienstZzpResultaat } from "@/lib/calc/loondienstZzp";
 
 export default function LoondienstZzpCalculator() {
+  const tel = useRekenteller("loondienst");
   const [bruto, setBruto] = useState("");
   const [uren, setUren] = useState("1400");
   const [kosten, setKosten] = useState("");
@@ -40,6 +42,7 @@ export default function LoondienstZzpCalculator() {
         urencriterium,
       })
     );
+    tel();
   }
 
   function reset() {

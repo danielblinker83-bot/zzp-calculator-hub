@@ -4,13 +4,13 @@ import CalculatorLayout from "@/components/CalculatorLayout";
 import MargeCalculator from "./MargeCalculator";
 
 export const metadata: Metadata = {
-  title: "Marge berekenen | Winstmarge en opslag calculator (2026)",
+  title: "Marge berekenen – winstmarge, opslag en verkoopprijs",
   description:
-    "Bereken marge en opslag uit je verkoopprijs en kosten. Bekijk rekenvoorbeelden en zie welk bedrag per verkoop overblijft voor je overige bedrijfskosten.",
+    "Bereken je winstmarge en opslag of reken terug naar je minimale verkoopprijs. Bij €60 kosten en 40% gewenste marge verkoop je voor €100.",
   alternates: { canonical: "/marge-berekenen" },
   openGraph: {
-    title: "Marge berekenen | Winstmarge en opslag calculator",
-    description: "Bereken marge, opslag en het bedrag dat na je ingevulde kosten per verkoop overblijft. Met rekenvoorbeelden en uitleg over vaste kosten.",
+    title: "Marge berekenen – winstmarge, opslag en verkoopprijs",
+    description: "Bereken je marge en opslag of de verkoopprijs die je nodig hebt voor je gewenste marge.",
     url: "/marge-berekenen",
   },
 };
@@ -73,7 +73,7 @@ export default function Page() {
     <CalculatorLayout
       slug="marge-berekenen"
       h1="Marge berekenen"
-      intro="Je marge bereken je door de verkoopprijs min de kosten te delen door de verkoopprijs en te vermenigvuldigen met 100. Vul je inkoopprijs, verkoopprijs en extra kosten in. Je ziet de marge, de opslag en het bedrag dat per verkoop overblijft voor je overige bedrijfskosten."
+      intro="Je koopt in voor €60 en verkoopt voor €100. Zonder extra kosten is je marge 40% en je opslag 66,7%. Weet je al welke marge je wilt halen? Kies dan de minimale verkoopprijs. Vul je verkoopprijs exclusief btw in en laat aftrekbare btw buiten je kosten."
       tool={<MargeCalculator />}
       uitleg={
         <div className="space-y-6 text-slate-600">

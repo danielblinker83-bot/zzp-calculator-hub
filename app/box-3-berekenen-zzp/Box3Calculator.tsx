@@ -1,4 +1,5 @@
 "use client";
+import { useRekenteller } from "@/components/useRekenteller";
 import { useMemo, useState } from "react";
 import { calculateBox3 } from "@/lib/calc/box3";
 const euro = (value: number) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(value);
@@ -6,9 +7,14 @@ function Amount({ label, value, onChange, hint }: { label: string; value: number
   return <label className="block text-sm font-medium text-ink">{label}<span className="mt-1 flex items-center rounded-xl border border-slate-300 bg-white px-3"><span className="mr-2">€</span><input className="w-full py-2 text-base outline-none" type="number" min="0" step="100" value={value} onChange={e => onChange(Number(e.target.value))} /></span>{hint && <span className="mt-1 block text-xs font-normal text-slate-500">{hint}</span>}</label>;
 }
 export default function Box3Calculator() {
+  const tel = useRekenteller("box3");
   const [savings, setSavings] = useState(100000), [investments, setInvestments] = useState(0), [debts, setDebts] = useState(0), [eligibleTaxDebt, setEligibleTaxDebt] = useState(0), [taxReserve, setTaxReserve] = useState(30000), [fiscalPartner, setFiscalPartner] = useState(false);
   const result = useMemo(() => calculateBox3({ savings, investments, debts, eligibleTaxDebt, taxReserve, fiscalPartner }), [savings, investments, debts, eligibleTaxDebt, taxReserve, fiscalPartner]);
-  return <div className="space-y-5"><div className="grid gap-4 sm:grid-cols-2">
+  return <div className="space-y-5" onChange={event => {
+    const field = event.target;
+    if (field instanceof HTMLInputElement && (field.type === "checkbox" ||
+        (field.value !== "" && field.valueAsNumber >= 0 && Number.isFinite(field.valueAsNumber)))) tel();
+  }}><div className="grid gap-4 sm:grid-cols-2">
     <Amount label="Spaargeld op je privérekeningen" value={savings} onChange={setSavings} hint="Inclusief geld dat je voor inkomstenbelasting reserveert." />
     <Amount label="Beleggingen en overige box 3-bezittingen" value={investments} onChange={setInvestments} />
     <Amount label="Andere box 3-schulden" value={debts} onChange={setDebts} hint="Exclusief een eigenwoningschuld die in box 1 valt." />

@@ -1,4 +1,5 @@
 "use client";
+import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
 import InputField from "@/components/InputField";
@@ -9,6 +10,7 @@ import { parseNumber, formatEUR } from "@/lib/format";
 import { berekenBtw, BtwRichting } from "@/lib/calc/btw";
 
 export default function BtwCalculator() {
+  const tel = useRekenteller("btw");
   const [bedrag, setBedrag] = useState("");
   const [richting, setRichting] = useState<BtwRichting>("excl-naar-incl");
   const [pct, setPct] = useState("21");
@@ -21,6 +23,7 @@ export default function BtwCalculator() {
   function onBedrag(v: string) {
     setBedrag(v);
     const n = parseNumber(v);
+    if (n !== null && n >= 0 && /[0-9]/.test(v)) tel();
     if (v !== "" && (n === null || n < 0)) setError("Vul een geldig bedrag in, bijvoorbeeld 1250,50.");
     else setError(undefined);
   }

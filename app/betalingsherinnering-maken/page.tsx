@@ -4,7 +4,7 @@ import CalculatorLayout from "@/components/CalculatorLayout";
 import HerinneringGenerator from "./HerinneringGenerator";
 
 export const metadata: Metadata = {
-  title: "Betalingsherinnering maken | Gratis voorbeeldmail (2026)",
+  title: "Betalingsherinnering maken | Gratis voorbeeldmail",
   description:
     "Maak in 30 seconden een nette Nederlandse betalingsherinnering. Kies een vriendelijke, zakelijke of dringende toon en kopieer of download de mail direct.",
   alternates: { canonical: "/betalingsherinnering-maken" },

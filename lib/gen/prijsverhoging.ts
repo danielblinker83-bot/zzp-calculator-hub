@@ -10,6 +10,7 @@ export interface PrijsverhogingInput {
   ingangsdatum: string;
   reden?: string;
   toon: PrijsToon;
+  indexatie?: boolean;
 }
 
 export function maakPrijsverhogingMail(i: PrijsverhogingInput): { onderwerp: string; tekst: string } {
@@ -19,6 +20,20 @@ export function maakPrijsverhogingMail(i: PrijsverhogingInput): { onderwerp: str
   const reden = i.reden?.trim()
     ? ` De reden hiervoor: ${i.reden.trim()}.`
     : "";
+
+  if (i.indexatie) {
+    return {
+      onderwerp: `Nieuw uurtarief per ${i.ingangsdatum}`,
+      tekst: `${aanhef}
+
+Zoals afgesproken pas ik mijn uurtarief aan op basis van de index. Per ${i.ingangsdatum} gaat mijn tarief van ${oud} naar ${nieuw} per uur. Beide bedragen zijn exclusief btw.
+
+Heb je een vraag over de berekening of de ingangsdatum? Laat het me gerust weten.
+
+Met vriendelijke groet,
+${i.bedrijfsnaam}`,
+    };
+  }
 
   if (i.toon === "kort") {
     return {

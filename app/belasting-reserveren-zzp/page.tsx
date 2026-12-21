@@ -81,6 +81,17 @@ export default function Page() {
               je extra belastingreserve naast de termijnen berekent
             </Link>.
           </p>
+          <section id="begroting-2027" className="scroll-mt-20 rounded-2xl border border-petrol-100 p-5">
+            <h2 className="text-xl font-bold text-ink">Hoeveel zet je in 2027 apart voor belasting?</h2>
+            <p className="mt-2">Ging je voor 2026 uit van €1.200 zelfstandigenaftrek? Voor 2027 is dat €900 als je aan de voorwaarden voldoet en op 1 januari nog geen AOW-leeftijd hebt bereikt. Die €300 verschil is een lagere aftrek. Je belastingrekening stijgt daardoor niet automatisch met €300.</p>
+            <ol className="mt-3 list-decimal space-y-2 pl-5">
+              <li>Maak een nieuwe schatting van je jaarwinst. Neem je nieuwe tarieven, verwachte uren en zakelijke kosten mee.</li>
+              <li>Controleer het urencriterium en de <a className="font-medium text-petrol-700 underline" href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek">voorwaarden voor de zelfstandigenaftrek in 2027</a>.</li>
+              <li>Vergelijk je schatting met je voorlopige aanslag. De <a className="font-medium text-petrol-700 underline" href="https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen">tarieven en heffingskortingen voor 2027</a> verschillen ook. Werk je voorlopige aanslag bij als je verwachte inkomen wijzigt.</li>
+            </ol>
+            <p className="mt-3">Betaal je al via een voorlopige aanslag? Trek voor je spaarplan de bedragen die je al betaalt af van je geschatte jaarlast. Controleer ook de bijdrage Zvw. Zo voorkom je dat je hetzelfde bedrag twee keer apart zet.</p>
+          </section>
+
           <section>
             <h2 className="text-xl font-bold text-ink">Hoe de berekening werkt</h2>
             <p className="mt-2">

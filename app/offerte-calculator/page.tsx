@@ -4,7 +4,7 @@ import CalculatorLayout from "@/components/CalculatorLayout";
 import OfferteCalculator from "./OfferteCalculator";
 
 export const metadata: Metadata = {
-  title: "Offerte berekenen | Gratis offerte calculator voor zzp'ers (2026)",
+  title: "Offerte berekenen | Gratis offerte calculator voor zzp'ers",
   description:
     "Bereken snel een kloppende offerte: uren maal uurtarief plus materiaal, min korting, plus btw. Met duidelijke prijsopbouw en kopieerbare samenvatting.",
   alternates: { canonical: "/offerte-calculator" },

@@ -4,7 +4,7 @@ import CalculatorLayout from "@/components/CalculatorLayout";
 import FactuurtekstGenerator from "./FactuurtekstGenerator";
 
 export const metadata: Metadata = {
-  title: "Factuurtekst maken | Professionele factuuromschrijving (2026)",
+  title: "Factuurtekst maken | Professionele factuuromschrijving",
   description:
     "Maak snel een korte, professionele omschrijving voor op je factuur. Kies je stijl en krijg direct drie varianten die je kunt kopiëren naar je factuurprogramma.",
   alternates: { canonical: "/factuurtekst-maken" },

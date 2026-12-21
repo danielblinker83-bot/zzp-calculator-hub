@@ -1,4 +1,5 @@
 "use client";
+import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
 import InputField from "@/components/InputField";
@@ -9,6 +10,7 @@ import { parseNumber, formatEUR } from "@/lib/format";
 import { berekenOfferte, OfferteResultaat } from "@/lib/calc/offerte";
 
 export default function OfferteCalculator() {
+  const tel = useRekenteller("offerte");
   const [uren, setUren] = useState("");
   const [tarief, setTarief] = useState("");
   const [materiaal, setMateriaal] = useState("");
@@ -45,6 +47,7 @@ export default function OfferteCalculator() {
         kortingPct: kortingN!,
       })
     );
+    tel();
   }
 
   function reset() {

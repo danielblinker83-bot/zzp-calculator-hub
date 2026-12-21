@@ -1,4 +1,5 @@
 "use client";
+import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
 import InputField from "@/components/InputField";
@@ -8,6 +9,7 @@ import { parseNumber, formatEUR, formatPct } from "@/lib/format";
 import { berekenBelastingReserve, BelastingResultaat } from "@/lib/calc/belasting";
 
 export default function BelastingCalculator() {
+  const tel = useRekenteller("belasting");
   const [winst, setWinst] = useState("");
   const [marge, setMarge] = useState("");
   const [btw, setBtw] = useState("");
@@ -38,6 +40,7 @@ export default function BelastingCalculator() {
         btwDitKwartaal: btwN!,
       })
     );
+    tel();
   }
 
   function reset() {

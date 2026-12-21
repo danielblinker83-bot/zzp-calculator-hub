@@ -1,4 +1,5 @@
 "use client";
+import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
 import InputField from "@/components/InputField";
@@ -8,6 +9,7 @@ import { parseNumber, formatEUR, formatPct } from "@/lib/format";
 import { berekenUurtarief } from "@/lib/calc/uurtarief";
 
 export default function UurtariefCalculator() {
+  const tel = useRekenteller("uurtarief");
   const [netto, setNetto] = useState("");
   const [kosten, setKosten] = useState("");
   const [uren, setUren] = useState("");
@@ -46,6 +48,7 @@ export default function UurtariefCalculator() {
         bufferPct: bufferN!,
       })
     );
+    tel();
   }
 
   function reset() {

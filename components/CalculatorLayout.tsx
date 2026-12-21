@@ -1,3 +1,4 @@
+import Belastingjaar from "./Belastingjaar";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import DisclaimerBox from "@/components/DisclaimerBox";
 import FAQ, { FaqItem } from "@/components/FAQ";
@@ -43,7 +44,7 @@ export default function CalculatorLayout({
           <h1 className="text-3xl font-extrabold sm:text-4xl">{h1}</h1>
           <p className="mt-2 max-w-2xl text-slate-600">{intro}</p>
 
-          {/* Tool boven de vouw */}
+          <Belastingjaar slug={slug} />
           <div className="mt-6 rounded-3xl border border-petrol-100 bg-petrol-50/50 p-4 sm:p-6">{tool}</div>
 
           <div className="prose-sm mt-10 max-w-2xl">{uitleg}</div>

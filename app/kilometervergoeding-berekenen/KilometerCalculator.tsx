@@ -1,4 +1,5 @@
 "use client";
+import { useRekenteller } from "@/components/useRekenteller";
 
 import { useState } from "react";
 import InputField from "@/components/InputField";
@@ -8,6 +9,7 @@ import { parseNumber, formatEUR } from "@/lib/format";
 import { berekenKilometervergoeding, KilometerResultaat } from "@/lib/calc/kilometer";
 
 export default function KilometerCalculator() {
+  const tel = useRekenteller("kilometers");
   const [km, setKm] = useState("");
   const [vergoeding, setVergoeding] = useState("0,25");
   const [ritten, setRitten] = useState("");
@@ -28,6 +30,7 @@ export default function KilometerCalculator() {
     if (Object.keys(e).length > 0) { setResultaat(null); return; }
 
     setResultaat(berekenKilometervergoeding({ kilometersPerRit: kmN!, vergoedingPerKm: vergoedingN!, rittenPerMaand: rittenN ?? undefined }));
+    tel();
   }
 
   function reset() {
